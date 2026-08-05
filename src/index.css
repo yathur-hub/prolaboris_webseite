@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  
+  --color-sky-blue: #BDE5FF;
+  --color-primary-blue: #155E87;
+  --color-deep-blue: #103F5B;
+  --color-warm-yellow: #F4C95D;
+  --color-impact-green: #75B798;
+  --color-brand-coral: #EE786C;
+  --color-community-purple: #8067B7;
+  
+  --color-text-primary: #303030;
+  --color-text-secondary: #5F6368;
+  --color-text-muted: #80868B;
+  --color-border-grey: #D9E2E8;
+  --color-bg-neutral: #F6F8FA;
+  
+  --color-bg-brand-section: #EAF7FF;
+  --color-bg-blue-section: #D9F0FF;
+  --color-bg-warm-section: #FFF7DE;
+  --color-bg-impact-section: #EAF6F0;
+}
+
+html {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Ensure no ALL-CAPS override occurs accidentally */
+.no-uppercase {
+  text-transform: none !important;
+}

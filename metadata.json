@@ -1,0 +1,6 @@
+{
+  "name": "Pro Laboris",
+  "description": "Kostenlose, unabhängige und interdisziplinäre Anlaufstelle für Arbeitnehmende in der Schweiz und Liechtenstein bei beruflichen Krisen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
