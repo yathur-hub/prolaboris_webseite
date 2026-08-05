@@ -76,6 +76,7 @@ export const ArticlePageTemplate: React.FC<ArticlePageTemplateProps> = ({
                   src={page.headerImage.url}
                   alt={page.headerImage.alt}
                   loading="eager"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

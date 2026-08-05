@@ -302,7 +302,8 @@ export const SectionContentRenderer: React.FC<SectionContentRendererProps> = ({
               src={image.url}
               alt={image.alt}
               loading="lazy"
-              className="w-full max-w-sm h-auto object-contain"
+              decoding="async"
+              className="w-full max-w-sm h-auto object-contain rounded-xl"
             />
           </div>
         )}

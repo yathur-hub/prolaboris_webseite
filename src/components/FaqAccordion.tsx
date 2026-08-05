@@ -43,7 +43,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ faqs }) => {
           return (
             <div
               key={index}
-              className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden transition-all duration-200 shadow-2xs hover:border-[#155E87]/30"
+              className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden transition-[border-color,box-shadow] duration-200 shadow-2xs hover:border-[#155E87]/30"
             >
               <button
                 onClick={() => toggleIndex(index)}
@@ -58,21 +58,17 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ faqs }) => {
                 />
               </button>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-5 pb-6 pt-1 text-sm sm:text-base text-[#374151] leading-relaxed border-t border-[#F3F4F6]">
-                      {faq.answer}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+                  isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="px-5 pb-6 pt-1 text-sm sm:text-base text-[#374151] leading-relaxed border-t border-[#F3F4F6]">
+                    {faq.answer}
+                  </div>
+                </div>
+              </div>
             </div>
           );
         })}

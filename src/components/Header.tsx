@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="Pro Laboris Startseite"
             >
               <img
-                src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/refs/heads/main/Pro%20Laboris%20Logo%20transparent.avif"
+                src="/logo.avif"
                 alt="Pro Laboris"
                 className="h-5 sm:h-6 w-auto object-contain"
                 referrerPolicy="no-referrer"
@@ -68,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Far Right: Clean Hamburger Icon Button */}
             <button
               onClick={() => setMegaMenuOpen(true)}
-              className="p-2.5 bg-[#EAF7FF] hover:bg-[#155E87] text-[#155E87] hover:text-white border border-[#BDE5FF] rounded-xl transition-all duration-200 shadow-2xs hover:shadow-xs hover:scale-[1.03] active:scale-[0.96] cursor-pointer group"
+              className="p-2.5 bg-[#EAF7FF] hover:bg-[#155E87] text-[#155E87] hover:text-white border border-[#BDE5FF] rounded-xl transition-[transform,background-color,border-color,color] duration-200 shadow-2xs hover:shadow-xs hover:scale-[1.03] active:scale-[0.96] cursor-pointer group"
               aria-label="Menü öffnen"
               title="Menü öffnen"
             >

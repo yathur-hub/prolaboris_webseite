@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const HeroVisual: React.FC = () => {
-  const imageUrl = "https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Pro%20Laboris%20Hero%20Bild.png";
+  const imageUrl = "/hero.png";
 
   return (
     <div className="relative w-full max-w-lg mx-auto flex items-center justify-center p-2">
@@ -11,11 +11,13 @@ export const HeroVisual: React.FC = () => {
       <div className="absolute -bottom-6 -left-6 w-40 h-40 bg-[#155E87]/10 rounded-full blur-2xl -z-10" />
 
       {/* Hero Image Container */}
-      <div className="relative w-full rounded-2xl overflow-hidden bg-white border border-[#E5E7EB] shadow-xl hover:shadow-2xl transition-all duration-300">
+      <div className="relative w-full rounded-2xl overflow-hidden bg-white border border-[#E5E7EB] shadow-xl hover:shadow-2xl transition-[transform,box-shadow] duration-300">
         <img
           src={imageUrl}
           alt="Pro Laboris Hero - Beratung und Unterstützung bei Arbeitsplatzkrisen"
-          className="w-full h-auto object-cover rounded-2xl transform hover:scale-[1.01] transition-transform duration-500"
+          loading="eager"
+          decoding="async"
+          className="w-full h-auto object-cover rounded-2xl transform hover:scale-[1.01] transition-transform duration-300"
           referrerPolicy="no-referrer"
         />
       </div>

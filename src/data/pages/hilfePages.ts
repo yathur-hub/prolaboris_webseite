@@ -28,7 +28,7 @@ export const hilfePages: PageData[] = [
         title: 'Was ist eine berufliche Krise?',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/02_betroffene_erste_orientierung_illustration_a.png',
+          url: '/illustrations/02_betroffene_erste_orientierung_illustration_a.png',
           alt: 'Illustration: Eine Person steht ruhig an einem Weg, der sich in zwei Richtungen teilt.'
         },
         content: [
@@ -135,7 +135,7 @@ export const hilfePages: PageData[] = [
         title: 'Was ist eine berufliche Krise?',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/02_betroffene_erste_orientierung_illustration_a.png',
+          url: '/illustrations/02_betroffene_erste_orientierung_illustration_a.png',
           alt: 'Illustration: Eine Person steht ruhig an einem Weg, der sich in zwei Richtungen teilt.'
         },
         content: [
@@ -242,7 +242,7 @@ export const hilfePages: PageData[] = [
         title: 'Was bietet Pro Laboris?',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/02_betroffene_erste_orientierung_illustration_b.png',
+          url: '/illustrations/02_betroffene_erste_orientierung_illustration_b.png',
           alt: 'Illustration: Eine Person steht ruhig an einem Weg, der sich in zwei Richtungen teilt.'
         },
         content: [
@@ -351,6 +351,10 @@ export const hilfePages: PageData[] = [
       {
         title: 'So nehmen Sie Kontakt mit uns auf',
         sectionType: 'brand',
+        image: {
+          url: '/illustrations/05_betroffene_so_funktioniert_die_unterstuetzung_illustration.png',
+          alt: 'Illustration: Soforthilfe und nächste Schritte'
+        },
         content: [
           'Der einfachste Weg zu uns führt über unser Kontaktformular. Sie beschreiben Ihre Situation kurz, und wir melden uns bei Ihnen zurück – in der Regel per Videoanruf über eine Drittplattform, in selteneren Fällen per Telefon. Wir bemühen uns, uns innerhalb eines Werktages bei Ihnen zu melden; garantieren können wir diese Frist allerdings nicht in jedem Fall. Pro Laboris behält sich zudem vor, die Gesamtdauer der Beratung sowie die Dauer einzelner Gespräche zu begrenzen, damit die Kapazitäten allen Ratsuchenden zugutekommen.'
         ]
@@ -452,7 +456,7 @@ export const hilfePages: PageData[] = [
         title: 'Schritt 1: Das Erstgespräch',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/05_betroffene_so_funktioniert_die_unterstuetzung_illustration_a.png',
+          url: '/illustrations/05_betroffene_so_funktioniert_die_unterstuetzung_illustration.png',
           alt: 'Illustration: Ein ruhiges Dreistufen-Diagramm (Erstgespräch, Vermittlung, Nachbetreuung) führt schrittweise durch den Ablauf.'
         },
         content: [
@@ -549,6 +553,10 @@ export const hilfePages: PageData[] = [
       {
         title: 'Vorfälle dokumentieren',
         sectionType: 'brand',
+        image: {
+          url: '/illustrations/06_betroffene_dokumentation_und_gespraechsvorbereitung_illustration.png',
+          alt: 'Illustration: Dokumentation und Gesprächsvorbereitung'
+        },
         content: [
           'Eine schriftliche Dokumentation von Vorfällen kann Ihnen helfen, Ihre Situation klarer zu sehen, sie in Gesprächen nachvollziehbar zu schildern und – falls nötig – auch bei späteren rechtlichen Schritten. Halten Sie dabei zu jedem relevanten Vorfall möglichst zeitnah fest: das Datum, den Ort, was konkret geschehen ist, wer anwesend war und wie Sie oder andere reagiert haben. Kurze, sachliche Stichworte genügen meist völlig.',
           'Ein wichtiger Hinweis aus der Fachliteratur: Ein dauerhaft sehr detailliertes "Mobbingtagebuch" kann dazu führen, dass sich Ihre Wahrnehmung der eigenen Arbeitssituation zunehmend auf das Negative fokussiert. Die Empfehlung lautet deshalb, gezielt und sachlich zu dokumentieren – nicht zwanghaft jedes Detail für immer festzuhalten. Wenn Ihnen das Führen einer Dokumentation selbst zur Belastung wird, ist das ein Zeichen, eine Pause davon einzulegen oder das Thema in einem Gespräch mit uns anzusprechen.'
@@ -641,7 +649,7 @@ export const hilfePages: PageData[] = [
         title: 'Schweigepflicht unserer Beraterinnen und Berater',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
+          url: '/illustrations/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
           alt: 'Illustration: Eine Person sitzt ruhig und geschützt in einem privaten, vertraulichen Rahmen.'
         },
         content: [
@@ -742,7 +750,7 @@ export const hilfePages: PageData[] = [
         title: 'Die Erstberatung ist kostenlos',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/08_betroffene_kosten_illustration.png',
+          url: '/illustrations/08_betroffene_kosten_illustration.png',
           alt: 'Illustration: Eine Person sitzt an einem Tisch mit einem offen aufgeschlagenen Buch, die Hände offen sichtbar.'
         },
         content: [
@@ -834,7 +842,7 @@ export const hilfePages: PageData[] = [
         title: 'Pro Laboris ist keine Notfallorganisation',
         sectionType: 'warm',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/09_betroffene_grenzen_und_notfaelle_illustration.png',
+          url: '/illustrations/09_betroffene_grenzen_und_notfaelle_illustration.png',
           alt: 'Illustration: Eine Person blickt ruhig auf ein schützendes Schild mit sanft leuchtendem Notfall-Symbol.'
         },
         content: [

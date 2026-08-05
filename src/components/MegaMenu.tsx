@@ -78,8 +78,8 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="fixed inset-0 z-50 flex flex-col bg-black/60 backdrop-blur-xs"
+          transition={{ duration: 0.18, ease: 'easeOut' }}
+          className="fixed inset-0 z-50 flex flex-col bg-black/75"
         >
           {/* Mega Menu Modal Container */}
           <motion.div
@@ -98,7 +98,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                   className="flex items-center gap-2.5 sm:gap-3 group min-w-0"
                 >
                   <img
-                    src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/refs/heads/main/Pro%20Laboris%20Logo%20transparent.avif"
+                    src="/logo.avif"
                     alt="Pro Laboris"
                     className="h-7 sm:h-10 w-auto object-contain bg-white/95 p-1 rounded-lg transition-transform duration-200 group-hover:scale-105 shrink-0"
                     referrerPolicy="no-referrer"

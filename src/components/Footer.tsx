@@ -32,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               aria-label="Pro Laboris Startseite"
             >
               <img
-                src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/refs/heads/main/Pro%20Laboris%20Logo%20transparent.avif"
+                src="/logo.avif"
                 alt="Pro Laboris Logo"
                 className="h-11 w-auto object-contain bg-white/95 p-1.5 rounded-xl"
                 referrerPolicy="no-referrer"

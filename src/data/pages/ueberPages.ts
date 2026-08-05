@@ -19,7 +19,7 @@ export const ueberPages: PageData[] = [
         title: 'Unsere Orientierung & Grundsätze',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_zweck_mission_vision_illustration_a.png',
+          url: '/illustrations/50_ueber_uns_uebersicht_illustration.png',
           alt: 'Illustration: Ein Leuchtturm strahlt einen ruhigen, klaren Lichtkegel durch sanften Nebel.'
         },
         content: [
@@ -90,7 +90,7 @@ export const ueberPages: PageData[] = [
         title: 'Warum es Pro Laboris gibt',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_zweck_mission_vision_illustration_a.png',
+          url: '/illustrations/50_ueber_uns_uebersicht_illustration.png',
           alt: 'Illustration: Ein Leuchtturm strahlt einen ruhigen, klaren Lichtkegel durch sanften Nebel.'
         },
         content: [
@@ -202,7 +202,7 @@ export const ueberPages: PageData[] = [
         title: 'Interdisziplinärer Ansatz',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/51_ueber_arbeitsweise_und_grundsaetze_illustration_a.png',
+          url: '/illustrations/50_ueber_uns_uebersicht_illustration.png',
           alt: 'Illustration: Ein Kompass mit vier Himmelsrichtungen liegt flach auf einer aufgerollten Karte.'
         },
         content: [
@@ -302,7 +302,7 @@ export const ueberPages: PageData[] = [
         title: 'Unser Team',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/52_ueber_team_und_fachnetzwerk_illustration_a.png',
+          url: '/illustrations/50_ueber_uns_uebersicht_illustration.png',
           alt: 'Illustration: Diverse Personen stehen im Kreis und halten zusammen ein verbindendes Netzwerk-Seil.'
         },
         content: [
@@ -410,6 +410,10 @@ export const ueberPages: PageData[] = [
       {
         title: 'Wie wir die Qualität unseres Fachnetzwerks sichern',
         sectionType: 'brand',
+        image: {
+          url: '/illustrations/50_ueber_uns_uebersicht_illustration.png',
+          alt: 'Illustration Qualitätssicherung und Governance'
+        },
         content: [
           'Pro Laboris ist bestrebt, die Qualität der Dienstleistungen durch regelmässiges Feedback der betroffenen Personen sicherzustellen und dieses Feedback in die Auswahl der Fachpersonen im Netzwerk einfliessen zu lassen. Nach einer Vermittlung fragt Pro Laboris nach, wie es der betroffenen Person geht und ob die vermittelte Unterstützung zu ihrer Situation passt. Rückmeldungen fliessen in die künftige Auswahl und Zusammenarbeit mit Fachpersonen ein. Trotz dieser Bemühungen kann Pro Laboris keine Gewähr für die Qualität und Zuverlässigkeit jeder einzelnen vermittelten Fachperson übernehmen; die eigentliche fachliche Leistung – etwa eine Therapie oder eine anwaltliche Vertretung – erbringen die Fachpersonen selbst, nicht Pro Laboris.'
         ]
@@ -500,7 +504,7 @@ export const ueberPages: PageData[] = [
         title: 'Schweigepflicht unserer Beraterinnen und Berater',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
+          url: '/illustrations/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
           alt: 'Illustration: Eine Person sitzt ruhig und geschützt in einem privaten, vertraulichen Rahmen.'
         },
         content: [
@@ -596,6 +600,10 @@ export const ueberPages: PageData[] = [
       {
         title: 'Was wir heute tun',
         sectionType: 'brand',
+        image: {
+          url: '/illustrations/50_ueber_uns_uebersicht_illustration.png',
+          alt: 'Illustration Wirkung und Roadmap'
+        },
         content: [
           'Pro Laboris bietet seit März 2025 eine kostenlose, unabhängige und interdisziplinäre Erstberatung und Vermittlung für Arbeitnehmende in der Schweiz und in Liechtenstein an. Die Vermittlung erfolgt zu 100 Prozent provisionsfrei an ein Fachnetzwerk aus Recht, Psychologie, Psychiatrie, Karriere-Coaching und weiteren Bereichen. In besonderen Härtefällen kann Pro Laboris eine finanzielle Unterstützung prüfen. Hinter diesem Angebot steht ein bestehendes Team von rund zehn Personen mit Schwerpunkten in Psychologie und Rechtswissenschaften sowie ein wachsendes externes Spezialistennetzwerk. Zudem sind bereits erste Wissens- und Präventionsinhalte ("Impulse") online verfügbar.'
         ]
@@ -685,7 +693,7 @@ export const ueberPages: PageData[] = [
         title: 'Pro Laboris in Kürze',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/56_ueber_medien_illustration.png',
+          url: '/illustrations/50_ueber_uns_uebersicht_illustration.png',
           alt: 'Illustration: Aufgeschlagene Zeitungen und digitale Nachrichtensymbole sind klar strukturiert zusammengestellt.'
         },
         content: [

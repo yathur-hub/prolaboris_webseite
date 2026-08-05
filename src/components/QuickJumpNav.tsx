@@ -27,7 +27,7 @@ export const QuickJumpNav: React.FC<QuickJumpNavProps> = ({ sections }) => {
           <button
             key={idx}
             onClick={() => scrollToSection(sec.id)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#EAF7FF] text-[#103F5B] hover:text-[#155E87] border border-[#E5E7EB] hover:border-[#BDE5FF] rounded-xl text-xs font-semibold transition-all duration-200 hover:scale-[1.03] active:scale-[0.96] cursor-pointer shadow-2xs group"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#EAF7FF] text-[#103F5B] hover:text-[#155E87] border border-[#E5E7EB] hover:border-[#BDE5FF] rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color] duration-200 hover:scale-[1.03] active:scale-[0.96] cursor-pointer shadow-2xs group"
           >
             <span>{sec.title}</span>
             <ArrowRight className="w-3 h-3 text-[#155E87] transition-transform duration-200 group-hover:translate-x-0.5" />

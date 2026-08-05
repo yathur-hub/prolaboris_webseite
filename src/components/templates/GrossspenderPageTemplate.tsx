@@ -654,7 +654,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
               <div className="flex flex-col sm:flex-row items-center justify-center gap-8 bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] shadow-2xs">
                 <div className="flex items-center gap-4 text-left">
                   <img
-                    src="https://raw.githubusercontent.com/yathur-hub/NathanProductions-BrandAsstes/main/Yathur%20Portrait.png"
+                    src="/team/yathur_portrait.png"
                     alt="Yathur Nathan"
                     className="w-16 h-16 rounded-full object-cover border-2 border-[#155E87]/20 shrink-0"
                   />
@@ -957,7 +957,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                 </div>
               </div>
 
-              <div className="bg-white/10 p-6 sm:p-10 rounded-2xl border border-white/20 backdrop-blur-xs space-y-4">
+              <div className="bg-white/10 p-6 sm:p-10 rounded-2xl border border-white/20 space-y-4">
                 <ShieldCheck className="w-10 h-10 text-[#EE786C]" />
                 <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug no-uppercase">
                   Vertrauen entsteht nicht durch Worte – sondern durch Struktur, Konsequenz und Unabhängigkeit.
@@ -992,7 +992,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
               {/* Contact Person Card */}
               <div className="flex items-center gap-4 p-4 bg-white rounded-2xl border border-[#E5E7EB] shadow-2xs">
                 <img
-                  src="https://raw.githubusercontent.com/yathur-hub/NathanProductions-BrandAsstes/main/Yathur%20Portrait.png"
+                  src="/team/yathur_portrait.png"
                   alt="Yathur Nathan"
                   className="w-16 h-16 rounded-full object-cover border-2 border-[#155E87]/20 shrink-0"
                 />

@@ -29,7 +29,7 @@ export const TeamGrid: React.FC<TeamGridProps> = ({ members = TEAM_MEMBERS }) =>
               viewport={{ once: true, margin: '-20px' }}
               transition={{ duration: 0.35, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -3 }}
-              className="group bg-white border border-[#E5E7EB] hover:border-[#155E87]/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col h-full"
+              className="group bg-white border border-[#E5E7EB] hover:border-[#155E87]/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-[transform,border-color,box-shadow] duration-300 flex flex-col h-full"
             >
               {/* Portrait Image Container */}
               <div className="relative w-full aspect-[4/5] bg-gradient-to-b from-[#EAF7FF]/60 to-[#FAFCFE] overflow-hidden border-b border-[#E5E7EB]/80">

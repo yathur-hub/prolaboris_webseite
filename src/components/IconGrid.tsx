@@ -32,7 +32,7 @@ export const IconGrid: React.FC<IconGridProps> = ({ items, columns = 3 }) => {
             transition={{ duration: 0.3, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -3, scale: 1.01 }}
             whileTap={{ scale: 0.99 }}
-            className="p-6 rounded-2xl bg-white border border-[#E5E7EB] shadow-2xs hover:border-[#155E87]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between group cursor-default"
+            className="p-6 rounded-2xl bg-white border border-[#E5E7EB] shadow-2xs hover:border-[#155E87]/40 hover:shadow-md transition-[transform,border-color,box-shadow] duration-200 flex flex-col justify-between group cursor-default"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">

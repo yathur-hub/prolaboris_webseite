@@ -49,7 +49,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4 bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4 bg-black/75"
           onClick={onClose}
         >
           <motion.div

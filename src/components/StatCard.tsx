@@ -25,7 +25,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       whileHover={{ y: -2, scale: 1.01 }}
       whileTap={{ scale: 0.99 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="my-8 p-6 sm:p-8 rounded-2xl bg-[#FAFCFE] border border-[#E5E7EB] shadow-2xs space-y-3 relative overflow-hidden transition-all duration-200 hover:shadow-md hover:border-[#155E87]/30"
+      className="my-8 p-6 sm:p-8 rounded-2xl bg-[#FAFCFE] border border-[#E5E7EB] shadow-2xs space-y-3 relative overflow-hidden transition-[transform,border-color,box-shadow] duration-200 hover:shadow-md hover:border-[#155E87]/30"
     >
       {/* Decorative Accent Glow */}
       <div className="absolute top-0 right-0 w-28 h-28 bg-[#155E87]/5 rounded-bl-full pointer-events-none" />

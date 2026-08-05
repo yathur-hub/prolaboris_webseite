@@ -35,7 +35,7 @@ export const TrustBar: React.FC = () => {
                 viewport={{ once: true, margin: '-20px' }}
                 transition={{ duration: 0.3, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -2, scale: 1.01 }}
-                className="flex items-center gap-4 p-4 rounded-xl bg-white border border-[#E5E7EB] shadow-2xs hover:shadow-xs hover:border-[#155E87]/30 transition-all duration-200 group"
+                className="flex items-center gap-4 p-4 rounded-xl bg-white border border-[#E5E7EB] shadow-2xs hover:shadow-xs hover:border-[#155E87]/30 transition-[transform,border-color,box-shadow] duration-200 group"
               >
                 <div className="w-10 h-10 rounded-xl bg-[#EAF7FF] text-[#155E87] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
                   <Icon className="w-5 h-5 text-[#155E87]" />
