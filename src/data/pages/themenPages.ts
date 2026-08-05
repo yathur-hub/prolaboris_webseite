@@ -4,7 +4,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/',
     headerImage: {
-      url: '/illustrations/10_themen_illustration_abstrakt.png',
+      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '10_themen_mobbing.txt',
@@ -70,7 +70,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/mobbing/',
     headerImage: {
-      url: '/illustrations/10_themen_illustration_abstrakt.png',
+      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '10_themen_mobbing.txt',
@@ -213,7 +213,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/konflikte-am-arbeitsplatz/',
     headerImage: {
-      url: '/illustrations/10_themen_illustration_abstrakt.png',
+      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '11_themen_konflikte_am_arbeitsplatz.txt',
@@ -346,7 +346,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/diskriminierung/',
     headerImage: {
-      url: '/illustrations/10_themen_illustration_abstrakt.png',
+      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '12_themen_diskriminierung.txt',
@@ -476,7 +476,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/sexuelle-belaestigung/',
     headerImage: {
-      url: '/illustrations/10_themen_illustration_abstrakt.png',
+      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '13_themen_sexuelle_belaestigung.txt',
@@ -622,7 +622,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/machtmissbrauch/',
     headerImage: {
-      url: '/illustrations/10_themen_illustration_abstrakt.png',
+      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '14_themen_machtmissbrauch.txt',
@@ -747,7 +747,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/psychische-belastung-und-stress/',
     headerImage: {
-      url: '/illustrations/10_themen_illustration_abstrakt.png',
+      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '15_themen_psychische_belastung_und_stress.txt',
@@ -884,7 +884,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/arbeitsplatzbezogene-arbeitsunfaehigkeit/',
     headerImage: {
-      url: '/illustrations/10_themen_illustration_abstrakt.png',
+      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '16_themen_arbeitsplatzbezogene_arbeitsunfaehigkeit.txt',

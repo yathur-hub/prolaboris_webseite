@@ -19,7 +19,7 @@ export const wissenPages: PageData[] = [
         title: 'Verstehen, was passiert',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_a.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_a.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -84,7 +84,7 @@ export const wissenPages: PageData[] = [
         title: 'Was ist Mobbing? Eine fachliche Definition',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Eine sprechende Person mit Sprechblase verdeutlicht sachliche, ruhige Kommunikation.'
         },
         content: [
@@ -182,7 +182,7 @@ export const wissenPages: PageData[] = [
         title: 'Was gilt rechtlich als sexuelle Belästigung?',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -280,7 +280,7 @@ export const wissenPages: PageData[] = [
         title: 'Wie hat sich die psychische Belastung am Arbeitsplatz entwickelt?',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -385,7 +385,7 @@ export const wissenPages: PageData[] = [
         title: 'Wichtiger Hinweis: keine Rechtsberatung',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -487,7 +487,7 @@ export const wissenPages: PageData[] = [
         title: 'Führungskräfte im Umgang mit psychisch belastenden Situationen: eine Schweizer Studie',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/25_wissen_praevention_und_fuehrung_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/25_wissen_praevention_und_fuehrung_illustration.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -585,7 +585,7 @@ export const wissenPages: PageData[] = [
         title: 'Die wichtigsten Schweizer Studien im Überblick',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/26_wissen_studien_und_wirkung_illustration_a.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/26_wissen_studien_und_wirkung_illustration_a.png',
           alt: 'Illustration: Diagramme und stilisierte Lupe stehen für Datenanalyse und wissenschaftliche Grundlagen.'
         },
         content: [
@@ -691,7 +691,7 @@ export const wissenPages: PageData[] = [
         title: 'Warum diese Frage so schwer zu beantworten ist',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -825,7 +825,7 @@ export const wissenPages: PageData[] = [
         title: 'Warum die Einordnung oft schwerfällt',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -959,7 +959,7 @@ export const wissenPages: PageData[] = [
         title: 'Sie sind mit diesem Gefühl nicht allein',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -1100,7 +1100,7 @@ export const wissenPages: PageData[] = [
         title: 'Eine Krankschreibung ist nicht immer, was sie zu sein scheint',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [
@@ -1218,7 +1218,7 @@ export const wissenPages: PageData[] = [
         title: 'Warum sich Vorbereitung lohnt',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/20_wissen_uebersicht_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/20_wissen_uebersicht_illustration_b.png',
           alt: 'Illustration: Ordner, Dokumente und Fachbücher sind übersichtlich arrangiert und symbolisieren strukturierte Information.'
         },
         content: [

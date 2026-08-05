@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const HeroVisual: React.FC = () => {
-  const imageUrl = "/hero.png";
+  const imageUrl = "https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Pro%20Laboris%20Hero%20Bild.png";
 
   return (
     <div className="relative w-full max-w-lg mx-auto flex items-center justify-center p-2">

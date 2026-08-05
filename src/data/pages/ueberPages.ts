@@ -19,7 +19,7 @@ export const ueberPages: PageData[] = [
         title: 'Unsere Orientierung & Grundsätze',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/50_ueber_mission_und_vision_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_mission_und_vision_illustration.png',
           alt: 'Illustration: Ein Leuchtturm strahlt einen ruhigen, klaren Lichtkegel durch sanften Nebel.'
         },
         content: [
@@ -90,7 +90,7 @@ export const ueberPages: PageData[] = [
         title: 'Warum es Pro Laboris gibt',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/50_ueber_mission_und_vision_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_mission_und_vision_illustration.png',
           alt: 'Illustration: Ein Leuchtturm strahlt einen ruhigen, klaren Lichtkegel durch sanften Nebel.'
         },
         content: [
@@ -202,7 +202,7 @@ export const ueberPages: PageData[] = [
         title: 'Interdisziplinärer Ansatz',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/50_ueber_mission_und_vision_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_mission_und_vision_illustration.png',
           alt: 'Illustration: Ein Kompass mit vier Himmelsrichtungen liegt flach auf einer aufgerollten Karte.'
         },
         content: [
@@ -302,7 +302,7 @@ export const ueberPages: PageData[] = [
         title: 'Unser Team',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/52_ueber_team_und_fachnetzwerk_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/52_ueber_team_und_fachnetzwerk_illustration.png',
           alt: 'Illustration: Diverse Personen stehen im Kreis und halten zusammen ein verbindendes Netzwerk-Seil.'
         },
         content: [
@@ -411,7 +411,7 @@ export const ueberPages: PageData[] = [
         title: 'Wie wir die Qualität unseres Fachnetzwerks sichern',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/52_ueber_team_und_fachnetzwerk_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/52_ueber_team_und_fachnetzwerk_illustration.png',
           alt: 'Illustration Qualitätssicherung und Governance'
         },
         content: [
@@ -504,7 +504,7 @@ export const ueberPages: PageData[] = [
         title: 'Schweigepflicht unserer Beraterinnen und Berater',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
           alt: 'Illustration: Eine Person sitzt ruhig und geschützt in einem privaten, vertraulichen Rahmen.'
         },
         content: [
@@ -601,7 +601,7 @@ export const ueberPages: PageData[] = [
         title: 'Was wir heute tun',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/50_ueber_mission_und_vision_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_mission_und_vision_illustration.png',
           alt: 'Illustration Wirkung und Roadmap'
         },
         content: [
@@ -693,7 +693,7 @@ export const ueberPages: PageData[] = [
         title: 'Pro Laboris in Kürze',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/56_ueber_medien_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/56_ueber_medien_illustration.png',
           alt: 'Illustration: Aufgeschlagene Zeitungen und digitale Nachrichtensymbole sind klar strukturiert zusammengestellt.'
         },
         content: [

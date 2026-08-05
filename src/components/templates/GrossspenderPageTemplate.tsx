@@ -654,7 +654,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
               <div className="flex flex-col sm:flex-row items-center justify-center gap-8 bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] shadow-2xs">
                 <div className="flex items-center gap-4 text-left">
                   <img
-                    src="/team/yathur_portrait.png"
+                    src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Team/Portrait%20Yathur.png"
                     alt="Yathur Nathan"
                     className="w-16 h-16 rounded-full object-cover border-2 border-[#155E87]/20 shrink-0"
                   />
@@ -992,7 +992,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
               {/* Contact Person Card */}
               <div className="flex items-center gap-4 p-4 bg-white rounded-2xl border border-[#E5E7EB] shadow-2xs">
                 <img
-                  src="/team/yathur_portrait.png"
+                  src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Team/Portrait%20Yathur.png"
                   alt="Yathur Nathan"
                   className="w-16 h-16 rounded-full object-cover border-2 border-[#155E87]/20 shrink-0"
                 />

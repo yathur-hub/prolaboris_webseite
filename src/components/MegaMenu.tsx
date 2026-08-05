@@ -98,7 +98,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                   className="flex items-center gap-2.5 sm:gap-3 group min-w-0"
                 >
                   <img
-                    src="/logo.avif"
+                    src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Pro%20Laboris%20Logo%20transparent.avif"
                     alt="Pro Laboris"
                     className="h-7 sm:h-10 w-auto object-contain bg-white/95 p-1 rounded-lg transition-transform duration-200 group-hover:scale-105 shrink-0"
                     referrerPolicy="no-referrer"

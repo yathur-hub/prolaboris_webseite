@@ -28,7 +28,7 @@ export const hilfePages: PageData[] = [
         title: 'Was ist eine berufliche Krise?',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/02_betroffene_erste_orientierung_illustration_a.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/02_betroffene_erste_orientierung_illustration_a.png',
           alt: 'Illustration: Eine Person steht ruhig an einem Weg, der sich in zwei Richtungen teilt.'
         },
         content: [
@@ -135,7 +135,7 @@ export const hilfePages: PageData[] = [
         title: 'Was ist eine berufliche Krise?',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/02_betroffene_erste_orientierung_illustration_a.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/02_betroffene_erste_orientierung_illustration_a.png',
           alt: 'Illustration: Eine Person steht ruhig an einem Weg, der sich in zwei Richtungen teilt.'
         },
         content: [
@@ -242,7 +242,7 @@ export const hilfePages: PageData[] = [
         title: 'Was bietet Pro Laboris?',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/02_betroffene_erste_orientierung_illustration_b.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/02_betroffene_erste_orientierung_illustration_b.png',
           alt: 'Illustration: Eine Person steht ruhig an einem Weg, der sich in zwei Richtungen teilt.'
         },
         content: [
@@ -352,7 +352,7 @@ export const hilfePages: PageData[] = [
         title: 'So nehmen Sie Kontakt mit uns auf',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/05_betroffene_so_funktioniert_die_unterstuetzung_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/05_betroffene_so_funktioniert_die_unterstuetzung_illustration.png',
           alt: 'Illustration: Soforthilfe und nächste Schritte'
         },
         content: [
@@ -456,7 +456,7 @@ export const hilfePages: PageData[] = [
         title: 'Schritt 1: Das Erstgespräch',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/05_betroffene_so_funktioniert_die_unterstuetzung_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/05_betroffene_so_funktioniert_die_unterstuetzung_illustration.png',
           alt: 'Illustration: Ein ruhiges Dreistufen-Diagramm (Erstgespräch, Vermittlung, Nachbetreuung) führt schrittweise durch den Ablauf.'
         },
         content: [
@@ -554,7 +554,7 @@ export const hilfePages: PageData[] = [
         title: 'Vorfälle dokumentieren',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/06_betroffene_dokumentation_und_gespraechsvorbereitung_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/06_betroffene_dokumentation_und_gespraechsvorbereitung_illustration.png',
           alt: 'Illustration: Dokumentation und Gesprächsvorbereitung'
         },
         content: [
@@ -649,7 +649,7 @@ export const hilfePages: PageData[] = [
         title: 'Schweigepflicht unserer Beraterinnen und Berater',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
           alt: 'Illustration: Eine Person sitzt ruhig und geschützt in einem privaten, vertraulichen Rahmen.'
         },
         content: [
@@ -750,7 +750,7 @@ export const hilfePages: PageData[] = [
         title: 'Die Erstberatung ist kostenlos',
         sectionType: 'brand',
         image: {
-          url: '/illustrations/08_betroffene_kosten_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/08_betroffene_kosten_illustration.png',
           alt: 'Illustration: Eine Person sitzt an einem Tisch mit einem offen aufgeschlagenen Buch, die Hände offen sichtbar.'
         },
         content: [
@@ -842,7 +842,7 @@ export const hilfePages: PageData[] = [
         title: 'Pro Laboris ist keine Notfallorganisation',
         sectionType: 'warm',
         image: {
-          url: '/illustrations/09_betroffene_grenzen_und_notfaelle_illustration.png',
+          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/09_betroffene_grenzen_und_notfaelle_illustration.png',
           alt: 'Illustration: Eine Person blickt ruhig auf ein schützendes Schild mit sanft leuchtendem Notfall-Symbol.'
         },
         content: [

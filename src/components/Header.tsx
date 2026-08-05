@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="Pro Laboris Startseite"
             >
               <img
-                src="/logo.avif"
+                src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Pro%20Laboris%20Logo%20transparent.avif"
                 alt="Pro Laboris"
                 className="h-5 sm:h-6 w-auto object-contain"
                 referrerPolicy="no-referrer"
