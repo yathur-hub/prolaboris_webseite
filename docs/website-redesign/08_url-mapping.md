@@ -34,7 +34,7 @@ Quelle der alten URLs: `pages-sitemap.xml` und `blog-posts-sitemap.xml` von prol
 | `/post/:slug` (Auffangregel) | `/wissen/` | 308 |
 | `/blog`, `/datenschutz`, `/impressum` (häufige Direkteingaben) | `/wissen/`, `/ueber-uns/datenschutz/`, `/rechtliches/` | 308 |
 
-**Zu prüfen beim Go-live:** Die Weiterleitungen mit Umlauten nach dem Domainwechsel einmal live testen (`curl -I https://www.prolaboris.ch/über-pro-laboris`).
+**Live geprüft am 08.12.2026 auf dem Preview:** Alle Muster leiten korrekt weiter (2 Sprünge: Vercel ergänzt zuerst den Schrägstrich, deshalb enden die Quellmuster in `vercel.json` auf `/`). **Zu prüfen beim Go-live:** Die Weiterleitungen mit Umlauten nach dem Domainwechsel einmal live testen (`curl -I https://www.prolaboris.ch/über-pro-laboris`).
 
 ## 3. Interne Links
 
