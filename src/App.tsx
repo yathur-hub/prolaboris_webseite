@@ -23,7 +23,7 @@ const NotFound: React.FC<{ path: string; onOpenSearch: () => void }> = ({ path, 
   <section className="container-wide section-y">
     <div className="max-w-2xl">
       <p className="kicker mb-4">Seite nicht gefunden</p>
-      <h1 className="text-h1 font-bold">Diese Seite gibt es nicht (mehr).</h1>
+      <h1 className="font-display text-display text-ink">Diese Seite gibt es <span className="mark">nicht (mehr).</span></h1>
       <p className="mt-6 text-lead">
         Die Adresse <code className="rounded bg-surface px-1.5 py-0.5 text-small">{path}</code> konnte nicht gefunden werden.
         Vielleicht hilft Ihnen einer dieser Einstiege weiter.

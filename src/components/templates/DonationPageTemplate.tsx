@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { PageData } from '../../types';
 import { ContentSections } from '../SectionContentRenderer';
-import { Faq, LinkList, NextSteps, PageHeader } from '../ui';
+import { Faq, LinkList, NextSteps, WorldHero } from '../ui';
+import { WORLD_THEMES } from '../../lib/worlds';
 import { getNextSteps } from '../../data/journeys';
 import { SITE } from '../../data/site';
 
@@ -27,17 +28,17 @@ const DonationBox: React.FC = () => {
     }
   };
   return (
-    <div className="rounded-lg bg-canvas p-7 shadow-raised ring-1 ring-inset ring-line">
-      <h2 className="text-h3 font-bold">Spendenkonto</h2>
+    <div className="on-dark bg-deep-blue p-8 text-white sm:p-10">
+      <h2 className="font-display text-h2 text-white">Spendenkonto</h2>
       <dl className="mt-5 space-y-4">
         <div>
-          <dt className="text-small text-subtle">IBAN</dt>
+          <dt className="text-label font-bold text-sky-blue">IBAN</dt>
           <dd className="mt-1 flex flex-wrap items-center gap-3">
-            <span className="font-semibold text-ink text-[1.125rem] tracking-wide select-all">{SITE.donation.iban}</span>
+            <span className="font-display text-[1.75rem] leading-tight tracking-wide text-white select-all">{SITE.donation.iban}</span>
             <button
               type="button"
               onClick={copy}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-small font-semibold text-action ring-1 ring-inset ring-action/40 hover:bg-action-soft"
+              className="inline-flex min-h-11 items-center gap-1.5 bg-sky-blue px-4 text-small font-bold text-deep-blue hover:bg-white"
             >
               {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
               {copied ? 'Kopiert' : 'IBAN kopieren'}
@@ -48,23 +49,23 @@ const DonationBox: React.FC = () => {
           </dd>
         </div>
         <div>
-          <dt className="text-small text-subtle">Kontoinhaberin</dt>
-          <dd className="mt-1 text-body">{SITE.donation.beneficiary}</dd>
+          <dt className="text-label font-bold text-sky-blue">Kontoinhaberin</dt>
+          <dd className="mt-1 text-white">{SITE.donation.beneficiary}</dd>
         </div>
         <div>
-          <dt className="text-small text-subtle">Bank</dt>
-          <dd className="mt-1 text-body">{SITE.donation.bank}</dd>
+          <dt className="text-label font-bold text-sky-blue">Bank</dt>
+          <dd className="mt-1 text-white">{SITE.donation.bank}</dd>
         </div>
       </dl>
 
       <fieldset className="mt-6">
-        <legend className="text-small font-semibold text-ink">Zahlungszweck (optional im E-Banking angeben)</legend>
+        <legend className="text-small font-bold text-white">Zahlungszweck (optional im E-Banking angeben)</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {PURPOSES.map((p) => (
             <label
               key={p}
               className={`cursor-pointer rounded-md px-3.5 py-2 text-small font-semibold ring-1 ring-inset transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-action ${
-                purpose === p ? 'bg-action text-white ring-action' : 'bg-canvas text-ink ring-line-strong hover:ring-action'
+                purpose === p ? 'bg-sky-blue text-deep-blue ring-sky-blue' : 'bg-transparent text-white ring-white/60 hover:ring-white'
               }`}
             >
               <input type="radio" name="zweck" value={p} checked={purpose === p} onChange={() => setPurpose(p)} className="sr-only" />
@@ -74,15 +75,15 @@ const DonationBox: React.FC = () => {
         </div>
       </fieldset>
 
-      <p className="mt-6 text-small text-subtle">
+      <p className="mt-6 text-small text-on-dark-subtle">
         Damit Ihre Spende ohne Gebührenabzug ankommt, sind ausschliesslich Zahlungen per E-Banking möglich.
       </p>
-      <div className="mt-6 border-t border-line pt-5">
-        <p className="font-semibold text-ink">Gönnerin oder Gönner werden</p>
-        <p className="mt-1 text-small text-subtle">Wir senden Ihnen jährlich einen Einzahlungsschein per E-Mail.</p>
+      <div className="mt-6 border-t border-white/25 pt-5">
+        <p className="font-semibold text-white">Gönnerin oder Gönner werden</p>
+        <p className="mt-1 text-small text-on-dark-subtle">Wir senden Ihnen jährlich einen Einzahlungsschein per E-Mail.</p>
         <a
           href={`mailto:${SITE.email}?subject=${encodeURIComponent('Gönnerschaft Pro Laboris')}`}
-          className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-emotional px-6 font-semibold text-body hover:bg-emotional-hover"
+          className="mt-4 inline-flex min-h-14 w-full items-center justify-center bg-emotional px-6 font-semibold text-body hover:bg-emotional-hover"
         >
           Per E-Mail anmelden
         </a>
@@ -95,32 +96,28 @@ export const DonationPageTemplate: React.FC<{ page: PageData }> = ({ page }) => 
   const related = page.internalLinks.filter((l) => l.url !== '/kontakt/');
   return (
     <>
-      <PageHeader tone="warm" breadcrumbs={page.breadcrumbs} kicker="Unterstützen" title={page.h1} lead={page.lead} />
+      <WorldHero theme={WORLD_THEMES.unterstuetzen} breadcrumbs={page.breadcrumbs} kicker="Unterstützen" title={<>Spenden &amp; <span className="mark mark-white">Förderbeiträge</span></>} lead={page.lead} size="lg" />
       <div className="container-wide section-y-sm">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <ContentSections sections={page.sections} />
           </div>
-          <aside className="lg:col-span-5 order-first lg:order-none" aria-label="Spendenkonto">
-            <div className="lg:sticky lg:top-32">
+          <aside className="lg:col-span-5 order-first lg:order-none lg:-mt-40 relative z-10" aria-label="Spendenkonto">
+            <div className="lg:sticky lg:top-36">
               <DonationBox />
             </div>
           </aside>
         </div>
       </div>
       {page.faqs && page.faqs.length > 0 && (
-        <section className="section-y-sm border-t border-line">
-          <div className="container-wide grid lg:grid-cols-12">
-            <div className="lg:col-span-8 lg:col-start-5">
-              <Faq faqs={page.faqs} />
-            </div>
-          </div>
+        <section className="section-y-sm border-t-2 border-deep-blue">
+          <div className="container-wide"><Faq faqs={page.faqs} /></div>
         </section>
       )}
       {related.length > 0 && (
-        <section className="section-y-sm border-t border-line" aria-labelledby="passend-dazu">
+        <section className="section-y-sm bg-paper" aria-labelledby="passend-dazu">
           <div className="container-wide grid gap-8 lg:grid-cols-12">
-            <h2 id="passend-dazu" className="lg:col-span-4 text-h2 font-bold">
+            <h2 id="passend-dazu" className="lg:col-span-4 font-display text-h2">
               Passend dazu
             </h2>
             <div className="lg:col-span-8">

@@ -126,7 +126,7 @@ const ChunkView: React.FC<{ c: Chunk; inverse?: boolean }> = ({ c, inverse }) =>
       );
     case 'quote':
       return (
-        <blockquote className="border-l-4 border-sky-blue pl-5 text-lead font-medium text-ink max-w-[60ch]">
+        <blockquote className="border-l-[6px] border-sky-blue pl-6 font-display text-statement italic text-ink max-w-[40ch]">
           «{c.text}»
         </blockquote>
       );
@@ -135,7 +135,7 @@ const ChunkView: React.FC<{ c: Chunk; inverse?: boolean }> = ({ c, inverse }) =>
         <ul className="space-y-2.5 max-w-[68ch]">
           {c.items.map((it, i) => (
             <li key={i} className={`relative pl-6 ${text}`}>
-              <span aria-hidden="true" className="absolute left-0 top-[0.72em] h-0.5 w-3 rounded bg-action" />
+              <span aria-hidden="true" className="absolute left-0 top-[0.72em] h-[3px] w-3 bg-brand-coral" />
               <LinkifiedText text={it} />
             </li>
           ))}
@@ -143,10 +143,10 @@ const ChunkView: React.FC<{ c: Chunk; inverse?: boolean }> = ({ c, inverse }) =>
       );
     case 'deflist':
       return (
-        <dl className="border-t border-line max-w-[68ch]">
+        <dl className="border-t-2 border-deep-blue max-w-[72ch]">
           {c.items.map((it, i) => (
-            <div key={i} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-6">
-              {it.term && <dt className="font-semibold text-ink">{it.term}</dt>}
+            <div key={i} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-8">
+              {it.term && <dt className="font-display text-[1.375rem] leading-snug text-ink">{it.term}</dt>}
               <dd className={`${text} ${it.term ? '' : 'sm:col-span-2'}`}>
                 <LinkifiedText text={it.desc} />
               </dd>
@@ -156,13 +156,10 @@ const ChunkView: React.FC<{ c: Chunk; inverse?: boolean }> = ({ c, inverse }) =>
       );
     case 'steps':
       return (
-        <ol className="space-y-5 max-w-[68ch]">
+        <ol className="max-w-[72ch] border-t-2 border-deep-blue">
           {c.items.map((it, i) => (
-            <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-4">
-              <span
-                aria-hidden="true"
-                className="flex size-9 items-center justify-center rounded-full bg-surface-brand font-semibold text-action"
-              >
+            <li key={i} className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-line py-5">
+              <span aria-hidden="true" className="font-display text-[2.75rem] leading-none text-primary-blue">
                 {i + 1}
               </span>
               <div className="pt-1">
@@ -231,7 +228,7 @@ export const ContentSectionView: React.FC<{ section: ContentSection; headingLeve
       })}
       {section.subsections?.map((sub) => (
         <div key={sub.title} className="pt-4">
-          <h3 id={slugify(sub.title)} className="text-h3 font-semibold scroll-mt-28">
+          <h3 id={slugify(sub.title)} className="font-display text-statement scroll-mt-36">
             {sub.title}
           </h3>
           <div className="mt-3 space-y-4">
@@ -246,8 +243,8 @@ export const ContentSectionView: React.FC<{ section: ContentSection; headingLeve
 
   if (type === 'dark') {
     return (
-      <section aria-labelledby={id} className="on-dark rounded-lg bg-surface-inverse p-7 sm:p-10 text-white">
-        <H id={id} className="text-h3 sm:text-h2 font-bold text-white scroll-mt-28">
+      <section aria-labelledby={id} className="on-dark bg-deep-blue p-8 sm:p-12 text-white">
+        <H id={id} className="font-display text-h2 text-white scroll-mt-36">
           {section.title}
         </H>
         <div className="mt-5">{body}</div>
@@ -257,8 +254,8 @@ export const ContentSectionView: React.FC<{ section: ContentSection; headingLeve
 
   if (type === 'warm') {
     return (
-      <section aria-labelledby={id} className="rounded-lg border-l-4 border-signal bg-surface-warm p-6 sm:p-8">
-        <H id={id} className="text-h3 font-bold scroll-mt-28">
+      <section aria-labelledby={id} className="border-l-[6px] border-warm-yellow bg-surface-warm p-7 sm:p-10">
+        <H id={id} className="font-display text-h2 scroll-mt-36">
           {section.title}
         </H>
         <div className="mt-4">{body}</div>
@@ -270,20 +267,16 @@ export const ContentSectionView: React.FC<{ section: ContentSection; headingLeve
   return (
     <section aria-labelledby={id} className={sideImage ? 'grid gap-8 lg:grid-cols-12 lg:items-start' : ''}>
       <div className={sideImage ? 'lg:col-span-8' : ''}>
-        <H id={id} className={`${headingLevel === 2 ? 'text-h2' : 'text-h3'} font-bold scroll-mt-28`}>
+        <H id={id} className={`font-display ${headingLevel === 2 ? 'text-h2' : 'text-statement'} scroll-mt-36`}>
           {section.title}
         </H>
         <div className="mt-5">{body}</div>
       </div>
       {sideImage && section.image && (
         <figure className="lg:col-span-4 hidden lg:block">
-          <img
-            src={section.image.url}
-            alt={section.image.alt}
-            loading="lazy"
-            decoding="async"
-            className="w-full rounded-lg bg-surface-brand"
-          />
+          <div className="bg-sky-blue">
+            <img src={section.image.url} alt={section.image.alt} loading="lazy" decoding="async" className="w-full mix-blend-multiply" />
+          </div>
         </figure>
       )}
     </section>
@@ -292,7 +285,7 @@ export const ContentSectionView: React.FC<{ section: ContentSection; headingLeve
 
 /** Alle Abschnitte einer Seite mit gleichmässigem Rhythmus */
 export const ContentSections: React.FC<{ sections: ContentSection[] }> = ({ sections }) => (
-  <div className="space-y-14 sm:space-y-16">
+  <div className="space-y-16 sm:space-y-24">
     {sections.map((s, i) => (
       <ContentSectionView key={i} section={s} />
     ))}

@@ -36,8 +36,8 @@ type Fields = { topic: string; name: string; email: string; phone: string; messa
 type Errors = Partial<Record<'email' | 'message' | 'consent' | 'phone', string>>;
 
 const fieldBase =
-  'mt-2 block w-full rounded-md bg-canvas px-4 py-3 text-body text-body ring-1 ring-inset ring-line-strong ' +
-  'placeholder:text-faint focus:outline-none focus:ring-2 focus:ring-action aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-alert';
+  'mt-3 block w-full bg-canvas px-4 py-3.5 text-[1.0625rem] text-body shadow-[inset_0_0_0_1.5px_var(--color-line-strong)] ' +
+  'placeholder:text-faint focus:outline-none focus:shadow-[inset_0_0_0_2.5px_var(--color-primary-blue)] aria-[invalid=true]:shadow-[inset_0_0_0_2.5px_var(--color-alert)]';
 
 const FieldError: React.FC<{ id: string; message?: string }> = ({ id, message }) =>
   message ? (
@@ -134,13 +134,15 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
 
   return (
     <>
-      <header className="bg-surface-brand border-b border-line">
-        <div className="container-wide pt-6 pb-10 sm:pt-8 sm:pb-14">
-          <Breadcrumb items={page.breadcrumbs} />
-          <div className="mt-8 sm:mt-12 max-w-3xl">
-            <p className="kicker mb-4">Beratung anfragen</p>
-            <h1 className="text-h1 font-bold">Schildern Sie uns kurz, was Sie beschäftigt</h1>
-            <p className="mt-6 text-lead max-w-[60ch]">
+      <header className="bg-canvas">
+        <div className="container-wide pt-8 pb-12 sm:pb-16">
+          <Breadcrumb items={page.breadcrumbs} className="text-subtle" />
+          <div className="mt-14 sm:mt-20 grid gap-8 border-b-2 border-deep-blue pb-12 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+            <p className="kicker mb-6 rise">Beratung anfragen</p>
+            <h1 className="font-display text-display text-ink rise-2">Schildern Sie uns kurz, <span className="mark">was Sie beschäftigt.</span></h1>
+            </div>
+            <p className="text-lead lg:col-span-4 rise-3">
               Die Erstberatung ist kostenlos, vertraulich und unabhängig von Ihrem Arbeitgeber. Ein paar Sätze genügen – alles
               Weitere besprechen wir im Erstgespräch.
             </p>
@@ -153,16 +155,16 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
           {/* Formular */}
           <div className="lg:col-span-7">
             {status === 'sent' || status === 'mailto' ? (
-              <div ref={doneRef} tabIndex={-1} className="rounded-lg bg-surface-impact p-7 sm:p-9 focus:outline-none" role="status">
+              <div ref={doneRef} tabIndex={-1} className="border-t-[6px] border-impact-green bg-surface-impact p-7 sm:p-10 focus:outline-none" role="status">
                 <CheckCircle2 aria-hidden="true" className="size-8 text-impact-green" />
                 {status === 'sent' ? (
                   <>
-                    <h2 className="mt-4 text-h2 font-bold">Danke – Ihre Anfrage ist bei uns angekommen.</h2>
+                    <h2 className="mt-4 font-display text-h2">Danke – Ihre Anfrage ist bei uns angekommen.</h2>
                     <p className="mt-4 text-body">{SITE.responseTime}</p>
                   </>
                 ) : (
                   <>
-                    <h2 className="mt-4 text-h2 font-bold">Fast geschafft: Bitte senden Sie die E-Mail ab.</h2>
+                    <h2 className="mt-4 font-display text-h2">Fast geschafft: Bitte senden Sie die E-Mail ab.</h2>
                     <p className="mt-4 text-body">
                       Ihr E-Mail-Programm hat sich mit einer vorbereiteten Nachricht an {SITE.email} geöffnet. Erst wenn Sie diese
                       absenden, erreicht uns Ihre Anfrage. Falls sich kein Programm geöffnet hat, schreiben Sie uns direkt an{' '}
@@ -203,7 +205,7 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
                     ref={summaryRef}
                     tabIndex={-1}
                     role="alert"
-                    className="rounded-md border-l-4 border-alert bg-surface-warm px-5 py-4 focus:outline-none"
+                    className="border-l-[6px] border-alert bg-surface-warm px-5 py-4 focus:outline-none"
                   >
                     <p className="font-semibold text-ink">Bitte prüfen Sie {errorList.length === 1 ? 'ein Feld' : `${errorList.length} Felder`}:</p>
                     <ul className="mt-2 space-y-1">
@@ -219,7 +221,7 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
                 )}
 
                 {status === 'error' && (
-                  <div role="alert" className="rounded-md border-l-4 border-alert bg-surface-warm px-5 py-4">
+                  <div role="alert" className="border-l-[6px] border-alert bg-surface-warm px-5 py-4">
                     <p className="font-semibold text-ink">Die Anfrage konnte nicht gesendet werden.</p>
                     <p className="mt-1 text-small">
                       Bitte versuchen Sie es erneut oder schreiben Sie direkt an{' '}
@@ -232,7 +234,7 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
                 )}
 
                 <div>
-                  <label htmlFor="feld-topic" className="block font-semibold text-ink">
+                  <label htmlFor="feld-topic" className="block font-display text-[1.5rem] text-ink">
                     Worum geht es?
                   </label>
                   <p className="text-small text-subtle">Hilft uns bei der Vorbereitung – wählen Sie «unsicher», wenn nichts passt.</p>
@@ -246,8 +248,8 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
                 </div>
 
                 <div>
-                  <label htmlFor="feld-message" className="block font-semibold text-ink">
-                    Was beschäftigt Sie? <span className="font-normal text-subtle">(erforderlich)</span>
+                  <label htmlFor="feld-message" className="block font-display text-[1.5rem] text-ink">
+                    Was beschäftigt Sie? <span className="font-sans text-small font-semibold text-primary-blue">(erforderlich)</span>
                   </label>
                   <p id="hint-message" className="text-small text-subtle">
                     Ein paar Sätze genügen. Namen von Dritten oder Gesundheitsdetails sind hier nicht nötig – das besprechen wir
@@ -266,7 +268,7 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
                 </div>
 
                 <div>
-                  <label htmlFor="feld-name" className="block font-semibold text-ink">
+                  <label htmlFor="feld-name" className="block font-display text-[1.5rem] text-ink">
                     Wie dürfen wir Sie ansprechen?
                   </label>
                   <p id="hint-name" className="text-small text-subtle">Freiwillig. Ein Vorname oder ein Pseudonym genügt.</p>
@@ -283,8 +285,8 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
 
                 <div className="grid gap-7 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="feld-email" className="block font-semibold text-ink">
-                      E-Mail-Adresse <span className="font-normal text-subtle">(erforderlich)</span>
+                    <label htmlFor="feld-email" className="block font-display text-[1.5rem] text-ink">
+                      E-Mail-Adresse <span className="font-sans text-small font-semibold text-primary-blue">(erforderlich)</span>
                     </label>
                     <p id="hint-email" className="text-small text-subtle">Für die Terminvereinbarung.</p>
                     <input
@@ -301,7 +303,7 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
                     <FieldError id="err-email" message={errors.email} />
                   </div>
                   <div>
-                    <label htmlFor="feld-phone" className="block font-semibold text-ink">
+                    <label htmlFor="feld-phone" className="block font-display text-[1.5rem] text-ink">
                       Telefonnummer
                     </label>
                     <p id="hint-phone" className="text-small text-subtle">Freiwillig – falls Sie lieber angerufen werden.</p>
@@ -335,7 +337,7 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
                       onChange={set('consent')}
                       aria-invalid={Boolean(errors.consent)}
                       aria-describedby={errors.consent ? 'err-consent' : undefined}
-                      className="mt-1 size-5 shrink-0 accent-[var(--color-action)]"
+                      className="mt-1 size-6 shrink-0 accent-[var(--color-deep-blue)]"
                     />
                     <label htmlFor="feld-consent" className="text-body">
                       Ich bin einverstanden, dass Pro Laboris meine Angaben vertraulich zur Bearbeitung meiner Anfrage verwendet.{' '}
@@ -362,12 +364,12 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
 
           {/* Erwartungen & Alternativen */}
           <aside className="lg:col-span-4 lg:col-start-9 space-y-6" aria-label="Was Sie erwarten dürfen">
-            <div className="rounded-lg bg-surface p-7">
-              <h2 className="text-h3 font-bold">Was nach Ihrer Anfrage passiert</h2>
+            <div className="on-sky bg-sky-blue p-8 text-deep-blue">
+              <h2 className="font-display text-statement">Was nach Ihrer Anfrage passiert</h2>
               <ol className="mt-5 space-y-5">
                 {SUPPORT_STEPS.map((s, i) => (
                   <li key={s.title} className="grid grid-cols-[2rem_1fr] gap-3">
-                    <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-surface-brand font-semibold text-action">
+                    <span aria-hidden="true" className="font-display text-[1.75rem] leading-none text-primary-blue">
                       {i + 1}
                     </span>
                     <div>
@@ -377,11 +379,11 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 border-t border-line pt-5 text-small">{SITE.responseTime}</p>
+              <p className="mt-6 border-t border-deep-blue/30 pt-5 text-small">{SITE.responseTime}</p>
             </div>
 
-            <div className="rounded-lg ring-1 ring-inset ring-line p-7">
-              <h2 className="text-[1.125rem] font-bold">Lieber direkt?</h2>
+            <div className="border-t-2 border-deep-blue pt-6">
+              <h2 className="font-display text-statement">Lieber direkt?</h2>
               <ul className="mt-3 space-y-2 text-body">
                 <li>
                   E-Mail:{' '}
@@ -407,15 +409,15 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
       </div>
 
       {audienceSections.length > 0 && (
-        <section className="section-y-sm bg-surface" aria-labelledby="andere-anliegen">
+        <section className="section-y-sm bg-paper" aria-labelledby="andere-anliegen">
           <div className="container-wide">
-            <h2 id="andere-anliegen" className="text-h2 font-bold">
+            <h2 id="andere-anliegen" className="font-display text-h2">
               Andere Anliegen
             </h2>
             <div className="mt-8 grid gap-10 md:grid-cols-3">
               {audienceSections.map((s) => (
                 <div key={s.title}>
-                  <h3 className="text-h3 font-semibold">{s.title}</h3>
+                  <h3 className="border-t-[0.4rem] border-sky-blue pt-4 font-display text-statement">{s.title}</h3>
                   {s.content.map((c, i) => (
                     <p key={i} className="mt-3 text-body text-subtle">
                       <LinkifiedText text={c} />
@@ -430,11 +432,7 @@ export const ContactPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
 
       {page.faqs && page.faqs.length > 0 && (
         <section className="section-y-sm">
-          <div className="container-wide grid lg:grid-cols-12">
-            <div className="lg:col-span-8 lg:col-start-5">
-              <Faq faqs={page.faqs} />
-            </div>
-          </div>
+          <div className="container-wide"><Faq faqs={page.faqs} /></div>
         </section>
       )}
     </>

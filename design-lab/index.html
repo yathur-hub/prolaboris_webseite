@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pro Laboris – Design-Dokumentation V2 «Markiert» (intern)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { background: #fff; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--deep); color: #fff; font-size: 14px; }
+  nav.toc .wrap { display: flex; gap: 22px; height: 52px; align-items: center; overflow-x: auto; white-space: nowrap; }
+  nav.toc b { font-family: var(--serif); font-weight: 400; font-size: 18px; margin-right: 12px; }
+  section { padding: 96px 0; border-bottom: 2px solid var(--deep); }
+  h1 { font: 400 112px/0.95 var(--serif); color: var(--deep); letter-spacing: -.035em; }
+  h2 { font: 400 56px/1 var(--serif); color: var(--deep); letter-spacing: -.025em; margin-bottom: 32px; }
+  h3 { font: 700 13px/1 var(--sans); color: var(--primary); margin: 40px 0 16px; letter-spacing: .02em; }
+  p { font-size: 18px; line-height: 1.6; max-width: 70ch; }
+  .lead { font: 400 28px/1.35 var(--serif); color: var(--deep); max-width: 40ch; }
+  .grid { display: grid; gap: 24px; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3,1fr); } .g4 { grid-template-columns: repeat(4,1fr); }
+  .sw { height: 150px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 13px; font-weight: 600; }
+  .world { padding: 28px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+  .world b { font: 400 34px/1 var(--serif); }
+  .spec { border-top: 2px solid var(--deep); padding: 18px 0; display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: baseline; }
+  .spec small { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  figure img { border: 1px solid var(--line); width: 100%; }
+  figcaption { font-size: 13px; color: var(--text2); margin-top: 8px; }
+  .btn { display: inline-flex; gap: 24px; align-items: center; justify-content: space-between; padding: 16px 20px 16px 24px; font-weight: 600; }
+  .duo { background: var(--sky); } .duo img { mix-blend-mode: multiply; filter: grayscale(1); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; } td, th { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); } th { border-bottom: 2px solid var(--deep); }
+</style></head><body>
+<nav class="toc"><div class="wrap"><b>Design V2</b><a href="#idee">Idee</a><a href="#farben">Farbarchitektur</a><a href="#typo">Typografie</a><a href="#motiv">Leitmotiv</a><a href="#bild">Bildsprache</a><a href="#komponenten">Komponenten</a><a href="#archetypen">Archetypen</a><a href="#richtungen">Richtungen</a><a href="#vergleich">Vorher/Nachher</a></div></nav>
+
+<header class="wrap" style="padding:96px 48px 72px">
+  <p style="font-weight:700;font-size:13px;color:var(--primary)">Interne Design-Dokumentation · nicht öffentlich · Stand 08.12.2026</p>
+  <h1 style="margin-top:24px">Pro Laboris, <span class="mark">markiert.</span></h1>
+  <p class="lead" style="margin-top:32px">Eine editoriale Institution mit dem Mut einer Kampagnenmarke: Serif-Stimme, vollflächige Markenfarben, und eine Markierung, die zeigt, was zählt.</p>
+</header>
+
+<section id="idee"><div class="wrap">
+  <h2>Die Idee</h2>
+  <div class="grid g2">
+    <p><b>Leitmotiv «Markierung».</b> Die Wortmarke von Pro Laboris trägt eine Sky-Blue-Unterstreichung, die wie ein Leuchtmarker wirkt. V2 macht daraus das zentrale Gestaltungsprinzip: Pro Laboris markiert für Menschen in einer Krise, was jetzt wichtig ist. Markierungen erscheinen in Headlines, beim Hover über Links, in der aktiven Navigation und im Footer. So ist die Website auch ohne Logo wiedererkennbar.</p>
+    <p><b>Synthese aus Richtung A und C.</b> Aus «Modern Editorial Institution» kommen Serif-Typografie, asymmetrische Raster, Linien statt Boxen und die Glaubwürdigkeit. Aus «Contemporary Social Impact Brand» kommen vollflächige Markenfarben, Zahlen als Farbblöcke und typografischer Mut. Von Richtung B bleibt nur die direkte Inline-Interaktion im Wegweiser.</p>
+  </div>
+</div></section>
+
+<section id="farben"><div class="wrap">
+  <h2>Farbarchitektur</h2>
+  <p>Die Corporate-Design-Farben bleiben unverändert. Neu ist ihre Inszenierung: Jede Themenwelt besitzt ein eigenes vollflächiges Feld, sodass Orientierung über Farbe entsteht.</p>
+  <h3>Themenwelten</h3>
+  <div class="grid g3">
+    <div class="world" style="background:var(--deep);color:#fff"><span>Start · Über uns · Footer</span><b>Deep Blue #103F5B</b></div>
+    <div class="world" style="background:var(--sky);color:var(--deep)"><span>Hilfe finden · Wegweiser</span><b>Sky Blue #BDE5FF</b></div>
+    <div class="world" style="background:var(--primary);color:#fff"><span>Ihre Situation · Einladung</span><b>Primary Blue #155E87</b></div>
+    <div class="world" style="background:var(--yellow);color:var(--text)"><span>Unterstützen</span><b>Warm Yellow #F4C95D</b></div>
+    <div class="world" style="background:var(--neutral);color:var(--deep)"><span>Wissen · Rechtliches</span><b>Neutral #F6F8FA</b></div>
+    <div class="world" style="background:var(--impact);color:var(--deep)"><span>Bestätigung · Wissenskategorie</span><b>Impact #EAF6F0</b></div>
+  </div>
+  <h3>Akzente</h3>
+  <div class="grid g4">
+    <div class="sw" style="background:var(--coral)">Coral #EE786C – Spenden, Zahlen, Anzeichen-Marker (Text #303030)</div>
+    <div class="sw" style="background:var(--green)">Impact Green #75B798 – Bestätigung</div>
+    <div class="sw" style="background:#fff;border:1px solid var(--line)">Weiss – Lesen</div>
+    <div class="sw" style="background:var(--text);color:#fff">Text #303030</div>
+  </div>
+  <h3>Kontraste (WCAG AA)</h3>
+  <table><tr><th>Kombination</th><th>Kontrast</th><th>Einsatz</th></tr>
+  <tr><td>Weiss auf Deep Blue</td><td>11,15</td><td>Hero, Footer, Wegmarken</td></tr>
+  <tr><td>Deep Blue auf Sky Blue</td><td>8,39</td><td>Wegweiser, Hilfe</td></tr>
+  <tr><td>Weiss auf Primary Blue</td><td>7,04</td><td>Themen-Hero, Einladung</td></tr>
+  <tr><td>#303030 auf Warm Yellow</td><td>8,40</td><td>Unterstützen</td></tr>
+  <tr><td>#303030 auf Coral</td><td>4,74</td><td>Spenden-Button, Zahlenblock</td></tr>
+  <tr><td>Weiss auf Coral</td><td>2,79 ✗</td><td>verboten</td></tr></table>
+</div></section>
+
+<section id="typo"><div class="wrap">
+  <h2>Typografie</h2>
+  <p>Zwei Stimmen: <b>Newsreader</b> (Serif, OFL, selbst gehostet, auf opsz 36 fixiert, 50 KB) ist die Markenstimme für Statements, Headlines, Zahlen und Zitate. Sie knüpft an die Serif-Wortmarke an. <b>Plus Jakarta Sans</b> bleibt die Hausschrift für Lesetext, Navigation, Formulare und Labels (Brand Manual).</p>
+  <div class="spec"><small>Mega · Serif 400<br>48 → 108 px · 0,94 · −0,035 em</small><span style="font:400 92px/0.94 var(--serif);letter-spacing:-.035em;color:var(--deep)">Sie sind nicht allein.</span></div>
+  <div class="spec"><small>Display · Serif 400<br>44 → 96 px</small><span style="font:400 64px/1 var(--serif);color:var(--deep)">Was beschreibt Ihre Situation?</span></div>
+  <div class="spec"><small>H2 · Serif 400<br>32 → 52 px</small><span style="font:400 46px/1.06 var(--serif);color:var(--deep)">Worauf Sie sich verlassen können</span></div>
+  <div class="spec"><small>Statement · Serif 400 / italic<br>24 → 36 px</small><span style="font:italic 400 32px/1.22 var(--serif);color:var(--deep)">«Ich werde immer wieder schikaniert.»</span></div>
+  <div class="spec"><small>Figure · Serif 400<br>Zahlen, Schritte</small><span style="font:400 120px/.9 var(--serif);letter-spacing:-.04em;color:var(--primary)">57 %</span></div>
+  <div class="spec"><small>Index · Sans 500<br>20 → 30 px</small><span style="font:500 28px/1.2 var(--sans);letter-spacing:-.018em;color:var(--deep)">Ein Konflikt ist festgefahren.</span></div>
+  <div class="spec"><small>H3 · Sans 600</small><span style="font:600 24px/1.25 var(--sans);color:var(--deep)">Erstgespräch: gemeinsam einordnen</span></div>
+  <div class="spec"><small>Body · Sans 400<br>17 px · 1,68</small><span style="font-size:17px;line-height:1.68;max-width:62ch">Mobbing bezeichnet in der Fachliteratur einen Prozess, in dem eine Person systematisch, häufig und über einen längeren Zeitraum schikaniert wird.</span></div>
+  <div class="spec"><small>Label / Kicker · Sans 700 · 13 px</small><span style="font:700 13px/1 var(--sans);display:inline-flex;gap:12px;align-items:center"><i style="width:32px;height:6px;background:var(--sky);display:inline-block"></i>Kurz gesagt</span></div>
+</div></section>
+
+<section id="motiv"><div class="wrap">
+  <h2>Leitmotiv: Markierung &amp; Wegmarken</h2>
+  <div class="grid g2">
+    <div><h3>Markierung</h3><p style="font:400 52px/1.1 var(--serif);color:var(--deep)">Pro Laboris markiert, <span class="mark">was jetzt zählt.</span></p><p>Ein Balken von 0,32 em Höhe auf der Grundlinie, wie im Logo. Er wird einmalig gezeichnet (900 ms, nur ohne reduzierte Bewegung) und erscheint beim Hover über Links. Varianten: Sky (hell), Weiss 70 % (auf Sky und Gelb), Sky 28 % (auf Dunkel).</p></div>
+    <div><h3>Wegmarken</h3>
+      <div style="background:var(--deep);color:#fff;padding:32px;position:relative">
+        <div style="position:absolute;left:32px;right:32px;top:54px;height:1px;background:rgba(255,255,255,.35)"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative">
+          <div><span style="display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 1px rgba(255,255,255,.6);align-items:center;justify-content:center;font-family:var(--serif)">1</span><p style="font:400 22px/1.2 var(--serif);margin-top:20px">Verstehen</p></div>
+          <div><span style="display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 1px rgba(255,255,255,.6);align-items:center;justify-content:center;font-family:var(--serif)">2</span><p style="font:400 22px/1.2 var(--serif);margin-top:20px">Ablauf kennen</p></div>
+          <div><span style="display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--sky);color:var(--deep);align-items:center;justify-content:center;font-family:var(--serif)">3</span><p style="font:400 22px/1.2 var(--serif);margin-top:20px">Handeln</p></div>
+        </div></div>
+      <p style="margin-top:16px">Punkte auf einer Linie zeigen nächste Schritte, den Ablauf und die Wegkarte im Wegweiser. Der letzte Punkt (Handeln) ist Sky-Blue gefüllt.</p></div>
+  </div>
+</div></section>
+
+<section id="bild"><div class="wrap">
+  <h2>Bildsprache</h2>
+  <p>Vorhandene Illustrationen und Teamfotos werden <b>im Sky-Duoton</b> auf das Markenfeld gesetzt (multiply bzw. Graustufen + multiply). Unterschiedliche Bildquellen wirken so wie eine Familie. Keine Stockfotos, keine generierten Personen. Ein Briefing für künftige Fotografie steht in 07_image_and_visual_language.md.</p>
+  <div class="grid g4" style="margin-top:32px">
+    <figure><div style="background:var(--sky)"><img src="../public/img/illustrations/hero.webp" style="mix-blend-mode:multiply;border:0" alt=""></div><figcaption>Illustration auf Sky (multiply)</figcaption></figure>
+    <figure><div style="background:var(--impact)"><img src="../public/img/illustrations/20_wissen_uebersicht_illustration_b.webp" style="mix-blend-mode:multiply;border:0" alt=""></div><figcaption>Wissen auf Impact</figcaption></figure>
+    <figure><div class="duo"><img src="../public/img/team/beatrice.webp" style="border:0" alt=""></div><figcaption>Porträt im Sky-Duoton</figcaption></figure>
+    <figure><div class="duo"><img src="../public/img/team/rene.webp" style="border:0" alt=""></div><figcaption>Porträt im Sky-Duoton</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="komponenten"><div class="wrap">
+  <h2>Komponenten</h2>
+  <h3>Buttons – kantig, Pfeil wandert beim Hover</h3>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <span class="btn" style="background:var(--primary);color:#fff">Beratung anfragen →</span>
+    <span class="btn" style="background:var(--deep);color:#fff">Beratung anfragen →</span>
+    <span class="btn" style="box-shadow:inset 0 0 0 1.5px var(--deep);color:var(--deep)">So läuft es ab</span>
+    <span class="btn" style="background:var(--coral);color:var(--text)">Jetzt spenden →</span>
+    <span style="background:var(--deep);padding:12px;display:inline-flex;gap:12px"><span class="btn" style="background:#fff;color:var(--deep)">Beratung anfragen →</span><span class="btn" style="box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);color:#fff">So läuft es ab</span></span>
+  </div>
+  <h3>Redaktioneller Index (statt Karten)</h3>
+  <div style="border-top:2px solid var(--deep)">
+    <div style="display:grid;grid-template-columns:56px 1fr 24px;padding:20px 0;border-bottom:1px solid var(--line);font:500 26px/1.2 var(--sans);color:var(--deep)"><span style="font-family:var(--serif);color:var(--primary)">01</span>Ich werde immer wieder schikaniert, ausgegrenzt oder herabgesetzt.<span>→</span></div>
+    <div style="display:grid;grid-template-columns:56px 1fr 24px;padding:20px 0;border-bottom:1px solid var(--line);font:600 26px/1.2 var(--sans);background:var(--deep);color:#fff;padding-left:16px"><span style="font-family:var(--serif);color:var(--sky)">02</span>Ein Konflikt mit meiner vorgesetzten Person ist festgefahren.<span>→</span></div>
+  </div>
+  <p style="margin-top:16px">Weitere Komponenten: WorldHero, SectionHeading, LinkList (nummeriert, hell/dunkel), FAQ mit rotierendem Plus, NextSteps (Wegmarken), ContactBand, EmergencyNotice, TableOfContents, Wegkarte. Quelltext: <code>src/components/ui.tsx</code>.</p>
+</div></section>
+
+<section id="archetypen"><div class="wrap">
+  <h2>Page Archetypes</h2>
+  <div class="grid g3">
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_desktop_startseite.webp" alt=""><figcaption>Startseite – Statement, Wegweiser, Wegmarken, Farbblöcke, Manifest</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_desktop_thema-mobbing.webp" alt=""><figcaption>Situation – Primary-Blue-Statement mit Ich-Aussage, «Kurz gesagt» auf Sky</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_desktop_beratung-ablauf.webp" alt=""><figcaption>Hilfe – Sky-Kopf, Lesespalte, ständige Beratungsspalte</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_desktop_wissen-artikel.webp" alt=""><figcaption>Wissensbeitrag – Magazinkopf, Metaleiste, Inhaltsverzeichnis</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_desktop_organisation-team.webp" alt=""><figcaption>Organisation – Deep-Blue-Kopf, Team im Duoton</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_desktop_spenden.webp" alt=""><figcaption>Förderung – Warm-Yellow-Kopf, überlappendes Spendenkonto</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_desktop_kontakt.webp" alt=""><figcaption>Kontakt – minimal, Serif-Labels, Sky-Ablauf</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_mobile_startseite.webp" alt="" style="max-width:260px"><figcaption>Mobile Startseite</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/v2/v2_mobile_navigation.webp" alt="" style="max-width:260px"><figcaption>Mobile Navigation – Situation zuerst</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="richtungen"><div class="wrap">
+  <h2>Die drei Richtungen</h2>
+  <p>Prototypen: <a class="mark" href="direction-a-editorial.html">A Editorial</a> · <a class="mark" href="direction-b-support.html">B Plattform</a> · <a class="mark" href="direction-c-impact.html">C Impact</a>. Bewertung: A 4,05 · B 3,45 · C 4,10 → Synthese A×C.</p>
+  <div class="grid g3" style="margin-top:24px">
+    <figure><img src="../docs/website-redesign-v2/screenshots/directions/direction-a-editorial.webp" alt=""><figcaption>A – Modern Editorial Institution</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/directions/direction-b-support.webp" alt=""><figcaption>B – Human-centered Support Platform</figcaption></figure>
+    <figure><img src="../docs/website-redesign-v2/screenshots/directions/direction-c-impact.webp" alt=""><figcaption>C – Contemporary Social Impact Brand</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="vergleich" style="border-bottom:0"><div class="wrap">
+  <h2>Vorher / Nachher</h2>
+  <p>Original (main) · V1 (guided-experience) · V2 (visual-transformation) – identische Viewports.</p>
+  <figure style="margin-top:24px"><img src="../docs/website-redesign-v2/screenshots/vergleich/desktop_startseite-fold.webp" alt=""><figcaption>Startseite, erster Viewport (1440 × 900)</figcaption></figure>
+  <figure style="margin-top:24px"><img src="../docs/website-redesign-v2/screenshots/vergleich/desktop_wegweiser.webp" alt=""><figcaption>Wegweiser (V1 / V2)</figcaption></figure>
+  <figure style="margin-top:24px"><img src="../docs/website-redesign-v2/screenshots/vergleich/desktop_thema-mobbing.webp" alt=""><figcaption>Themenseite Mobbing</figcaption></figure>
+  <figure style="margin-top:24px"><img src="../docs/website-redesign-v2/screenshots/vergleich/mobile_navigation.webp" alt=""><figcaption>Mobile Navigation (390 px)</figcaption></figure>
+  <figure style="margin-top:24px"><img src="../docs/website-redesign-v2/screenshots/vergleich/desktop_footer.webp" alt=""><figcaption>Footer</figcaption></figure>
+</div></section>
+</body></html>

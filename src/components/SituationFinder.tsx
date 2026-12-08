@@ -1,134 +1,108 @@
 import React, { useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SITUATIONS, AUDIENCES, Situation } from '../data/journeys';
 import { Button, EmergencyNotice, resolveLink } from './ui';
 
 /**
- * Wegweiser – intent-basierte Orientierung ohne Fragebogen-Zwang.
- * Eine Auswahl öffnet die passende «Situationskarte» mit:
- *   1. Wiedererkennen (Anzeichen) · 2. Einordnen (entlastender Satz)
- *   3. Weg: Situation verstehen → vertiefen → Beratung anfragen
- * Mobile: Inline-Disclosure unter der Auswahl. Desktop: zweispaltig.
+ * Wegweiser V2 – typografischer Index statt Kartenraster.
+ * Acht Ich-Aussagen als nummerierte Zeilen; die Auswahl öffnet eine «Wegkarte»:
+ * Ich-Aussage → Einordnung → Anzeichen → Weg in drei Wegmarken → Beratung anfragen.
+ * Desktop: Index links, Wegkarte rechts (sticky). Mobile: Wegkarte direkt unter der Auswahl.
  */
 
-const SituationDetail: React.FC<{ s: Situation; headingId: string }> = ({ s, headingId }) => {
+const Waypoints: React.FC<{ s: Situation }> = ({ s }) => {
   const topic = resolveLink({ url: s.topic });
-  const deepen = s.deepen.map((u) => resolveLink({ url: u }));
+  const deepen = s.deepen[0] ? resolveLink({ url: s.deepen[0] }) : null;
+  const points = [
+    { label: 'Verstehen', title: topic.title, url: s.topic },
+    ...(deepen ? [{ label: 'Vertiefen', title: deepen.title, url: deepen.url }] : []),
+    { label: 'Ablauf kennen', title: 'So läuft die Beratung ab', url: '/hilfe/so-funktioniert-die-unterstuetzung/' },
+  ];
   return (
-    <div className="space-y-7">
-      <div>
-        <p id={headingId} className="text-h3 font-semibold text-ink">
-          «{s.statement}»
-        </p>
-        <p className="mt-4 text-body text-body">{s.framing}</p>
-      </div>
-
-      <div>
-        <p className="text-small font-semibold text-ink">Was viele in dieser Situation erleben</p>
-        <ul className="mt-3 space-y-2">
-          {s.signs.map((sign) => (
-            <li key={sign} className="relative pl-6 text-body">
-              <span aria-hidden="true" className="absolute left-0 top-[0.72em] h-0.5 w-3 rounded bg-brand-coral" />
-              {sign}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div>
-        <p className="text-small font-semibold text-ink">Ihr möglicher Weg</p>
-        <ol className="mt-3 border-t border-line">
-          <li className="border-b border-line">
-            <a href={s.topic} className="group flex items-center justify-between gap-4 py-3.5">
-              <span>
-                <span className="block text-meta text-subtle">1 · Verstehen</span>
-                <span className="block font-semibold text-ink group-hover:text-action">{topic.title}</span>
-              </span>
-              <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-action" />
-            </a>
-          </li>
-          {deepen[0] && (
-            <li className="border-b border-line">
-              <a href={deepen[0].url} className="group flex items-center justify-between gap-4 py-3.5">
-                <span>
-                  <span className="block text-meta text-subtle">2 · Vertiefen</span>
-                  <span className="block font-semibold text-ink group-hover:text-action">{deepen[0].title}</span>
-                </span>
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-action" />
-              </a>
-            </li>
-          )}
-          <li className="border-b border-line">
-            <a href="/hilfe/so-funktioniert-die-unterstuetzung/" className="group flex items-center justify-between gap-4 py-3.5">
-              <span>
-                <span className="block text-meta text-subtle">3 · Unterstützung verstehen</span>
-                <span className="block font-semibold text-ink group-hover:text-action">So läuft die Beratung ab</span>
-              </span>
-              <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-action" />
-            </a>
-          </li>
-        </ol>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <Button href={`/kontakt/?anliegen=${s.id}`} arrow>
-          Beratung anfragen
-        </Button>
-        <span className="text-small text-subtle">Kostenlos · vertraulich · unabhängig vom Arbeitgeber</span>
-      </div>
-
-      {s.safetyNote && <EmergencyNotice compact />}
-    </div>
+    <ol className="relative">
+      <span aria-hidden="true" className="absolute left-[0.6875rem] top-3 bottom-3 w-px bg-deep-blue/30" />
+      {points.map((p, i) => (
+        <li key={p.url} className="relative pl-10">
+          <span aria-hidden="true" className="absolute left-0 top-4 flex size-[1.375rem] items-center justify-center rounded-full bg-sky-blue font-display text-[0.8125rem] text-deep-blue">{i + 1}</span>
+          <a href={p.url} className="group flex items-center justify-between gap-4 py-3">
+            <span>
+              <span className="block text-label font-bold text-primary-blue">{p.label}</span>
+              <span className="block font-semibold text-ink group-hover:underline underline-offset-4">{p.title}</span>
+            </span>
+            <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-deep-blue transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </li>
+      ))}
+    </ol>
   );
 };
 
-export const SituationFinder: React.FC<{ headingLevel?: 'h2' | 'h3'; showAudiences?: boolean }> = ({
-  headingLevel = 'h2',
-  showAudiences = true,
-}) => {
+const SituationDetail: React.FC<{ s: Situation; headingId: string }> = ({ s, headingId }) => (
+  <div className="space-y-8">
+    <div>
+      <p className="text-label font-bold text-primary-blue">Ihre Wegkarte</p>
+      <p id={headingId} className="mt-3 font-display text-statement italic text-ink">«{s.statement}»</p>
+      <p className="mt-5 text-body">{s.framing}</p>
+    </div>
+    <div>
+      <p className="text-small font-bold text-ink">Was viele in dieser Situation erleben</p>
+      <ul className="mt-3 space-y-2">
+        {s.signs.map((sign) => (
+          <li key={sign} className="relative pl-6 text-body">
+            <span aria-hidden="true" className="absolute left-0 top-[0.72em] h-[3px] w-3 bg-brand-coral" />{sign}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p className="text-small font-bold text-ink">Ihr möglicher Weg</p>
+      <div className="mt-2"><Waypoints s={s} /></div>
+    </div>
+    <div className="space-y-3 border-t border-line pt-6">
+      <Button href={`/kontakt/?anliegen=${s.id}`} className="w-full sm:w-auto">Beratung anfragen</Button>
+      <p className="text-small text-subtle">Kostenlos · vertraulich · unabhängig vom Arbeitgeber</p>
+    </div>
+    {s.safetyNote && <EmergencyNotice compact />}
+  </div>
+);
+
+export const SituationFinder: React.FC<{ headingLevel?: 'h2' | 'h3'; showAudiences?: boolean }> = ({ headingLevel = 'h2', showAudiences = true }) => {
   const [selected, setSelected] = useState<string | null>(null);
   const current = SITUATIONS.find((s) => s.id === selected);
   const H = headingLevel;
 
   return (
-    <div>
-      <div className="max-w-3xl">
-        <H id="wegweiser-titel" className="text-h2 font-bold">
-          Was beschreibt Ihre Situation am besten?
+    <div className="on-sky text-deep-blue">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <H id="wegweiser-titel" className="font-display text-display text-deep-blue lg:col-span-8">
+          Was beschreibt Ihre Situation <span className="mark mark-white">am besten?</span>
         </H>
-        <p className="mt-4 text-lead text-subtle">
-          Wählen Sie, was am ehesten zutrifft – es muss nicht genau passen. Sie erhalten eine erste Einordnung und sehen,
-          wie es weitergehen kann.
+        <p className="text-lead lg:col-span-4">
+          Wählen Sie, was am ehesten zutrifft – es muss nicht genau passen. Sie erhalten eine erste Einordnung und sehen, wie es weitergehen kann.
         </p>
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-12">
-        <ul className="lg:col-span-5 space-y-2" aria-labelledby="wegweiser-titel">
-          {SITUATIONS.map((s) => {
+      <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <ul className="lg:col-span-7 border-t-2 border-deep-blue" aria-labelledby="wegweiser-titel">
+          {SITUATIONS.map((s, i) => {
             const open = selected === s.id;
             return (
-              <li key={s.id}>
+              <li key={s.id} className="border-b border-deep-blue/25">
                 <button
                   type="button"
                   aria-expanded={open}
                   aria-controls={`situation-${s.id}`}
                   onClick={() => setSelected(open ? null : s.id)}
-                  className={`flex w-full items-start justify-between gap-4 rounded-md px-5 py-4 text-left transition-colors duration-150 ${
-                    open
-                      ? 'bg-action text-white'
-                      : 'bg-canvas text-body ring-1 ring-inset ring-line hover:ring-action hover:bg-surface-brand'
+                  className={`group grid w-full grid-cols-[2.5rem_1fr_auto] items-start gap-3 px-0 py-5 text-left transition-[background-color,color,padding] duration-300 ease-[var(--ease-out-expo)] sm:grid-cols-[3.5rem_1fr_auto] sm:py-6 ${
+                    open ? 'bg-deep-blue px-4 text-white sm:px-6' : 'hover:bg-white/45 hover:px-4 sm:hover:px-6'
                   }`}
                 >
-                  <span className={`text-[1.0625rem] leading-snug ${open ? 'font-semibold' : ''}`}>{s.statement}</span>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`mt-0.5 size-5 shrink-0 transition-transform duration-200 lg:-rotate-90 ${
-                      open ? 'rotate-180 lg:rotate-[-90deg] text-white' : 'text-action'
-                    }`}
-                  />
+                  <span className={`font-display text-[1.5rem] leading-none pt-1 sm:text-[2rem] ${open ? 'text-sky-blue' : 'text-primary-blue'}`}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`text-index ${open ? 'font-semibold' : 'font-medium'}`}>{s.statement}</span>
+                  <ArrowRight aria-hidden="true" className={`mt-1.5 size-6 shrink-0 transition-transform duration-300 ${open ? 'rotate-90 lg:rotate-0 lg:translate-x-1' : 'group-hover:translate-x-1'}`} />
                 </button>
                 {open && (
-                  <div id={`situation-${s.id}`} className="lg:hidden mt-2 rounded-md bg-canvas p-5 ring-1 ring-inset ring-line">
+                  <div id={`situation-${s.id}`} className="lg:hidden bg-white p-6 text-body animate-reveal">
                     <SituationDetail s={s} headingId={`situation-${s.id}-m`} />
                   </div>
                 )}
@@ -137,23 +111,17 @@ export const SituationFinder: React.FC<{ headingLevel?: 'h2' | 'h3'; showAudienc
           })}
         </ul>
 
-        <div className="hidden lg:block lg:col-span-7">
-          <div className="sticky top-32 rounded-lg bg-canvas p-8 ring-1 ring-inset ring-line" aria-live="polite">
+        <div className="hidden lg:block lg:col-span-5">
+          <div className="sticky top-36" aria-live="polite">
             {current ? (
-              <SituationDetail s={current} headingId={`situation-${current.id}-d`} />
+              <div key={current.id} className="border-t-[6px] border-deep-blue bg-white p-9 text-body shadow-overlay animate-reveal">
+                <SituationDetail s={current} headingId={`situation-${current.id}-d`} />
+              </div>
             ) : (
-              <div className="space-y-6">
-                <img
-                  src="/img/illustrations/02_betroffene_erste_orientierung_illustration_a.webp"
-                  alt=""
-                  loading="lazy"
-                  className="w-full max-w-md rounded-md"
-                />
-                <p className="text-h3 font-semibold text-ink">Sie müssen Ihre Lage nicht schon genau benennen können.</p>
-                <p className="text-body">
-                  Wählen Sie links eine Aussage. Wenn nichts passt oder Sie unsicher sind, ist auch das ein guter Ausgangspunkt
-                  für ein Erstgespräch.
-                </p>
+              <div className="on-dark bg-deep-blue p-9 text-white">
+                <p className="font-display text-statement text-white">Sie müssen Ihre Lage nicht schon genau <span className="mark mark-soft">benennen können.</span></p>
+                <p className="mt-5 text-on-dark-subtle">Wählen Sie eine Aussage. Wenn nichts passt oder Sie unsicher sind, ist auch das ein guter Ausgangspunkt für ein Erstgespräch.</p>
+                <div className="mt-8 bg-sky-blue"><img src="/img/illustrations/02_betroffene_erste_orientierung_illustration_a.webp" alt="" loading="lazy" className="w-full mix-blend-multiply" /></div>
               </div>
             )}
           </div>
@@ -161,25 +129,17 @@ export const SituationFinder: React.FC<{ headingLevel?: 'h2' | 'h3'; showAudienc
       </div>
 
       {showAudiences && (
-        <div className="mt-12 border-t border-line pt-8">
-          <p className="text-small font-semibold text-ink">Sie fragen für jemand anderen oder in einer anderen Rolle?</p>
-          <ul className="mt-4 grid gap-6 md:grid-cols-3">
-            {AUDIENCES.map((a) => (
-              <li key={a.id}>
-                <p className="font-semibold text-ink">{a.statement}</p>
-                <p className="mt-1 text-small text-subtle">{a.text}</p>
-                <ul className="mt-2 space-y-1">
-                  {a.links.map((l) => (
-                    <li key={l.url}>
-                      <a href={l.url} className="link text-small">
-                        {l.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-20 grid gap-8 border-t-2 border-deep-blue pt-8 md:grid-cols-4">
+          <p className="font-display text-statement md:col-span-1">In einer anderen Rolle?</p>
+          {AUDIENCES.map((a) => (
+            <div key={a.id}>
+              <p className="font-bold">{a.statement}</p>
+              <p className="mt-2 text-small">{a.text}</p>
+              <ul className="mt-3 space-y-1">
+                {a.links.map((l) => (<li key={l.url}><a href={l.url} className="text-small font-semibold underline decoration-deep-blue/40 underline-offset-4 hover:decoration-deep-blue">{l.title}</a></li>))}
+              </ul>
+            </div>
+          ))}
         </div>
       )}
     </div>

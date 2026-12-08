@@ -120,7 +120,7 @@ export const SearchModal: React.FC<{ isOpen: boolean; onClose: () => void }> = (
                 {results.map((p) => (
                   <li key={p.slug} className="border-b border-line">
                     <a href={p.slug} className="group block py-3.5">
-                      <span className="block font-semibold text-ink group-hover:text-action">{p.h1}</span>
+                      <span className="block font-display text-[1.375rem] leading-snug text-ink group-hover:text-primary-blue">{p.h1}</span>
                       <span className="mt-1 block text-small text-subtle line-clamp-2">{p.metaDescription || p.lead}</span>
                     </a>
                   </li>
