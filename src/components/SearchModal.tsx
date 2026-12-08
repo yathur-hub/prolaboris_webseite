@@ -1,151 +1,135 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Search, X, FileText, ArrowRight, HelpCircle } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { searchPages } from '../data/pagesData';
-import { PageData } from '../types';
+import { SITUATIONS } from '../data/journeys';
 
-interface SearchModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onNavigate: (slug: string) => void;
-}
-
-export const SearchModal: React.FC<SearchModalProps> = ({
-  isOpen,
-  onClose,
-  onNavigate,
-}) => {
+/** Volltextsuche als ruhiger Dialog. Ergebnisse sind echte Links. */
+export const SearchModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<PageData[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
+  const results = useMemo(() => (query.trim().length >= 2 ? searchPages(query).slice(0, 12) : []), [query]);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
-    } else {
+    if (!isOpen) return;
+    lastFocus.current = document.activeElement as HTMLElement;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => inputRef.current?.focus());
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab' && dialogRef.current) {
+        const els = dialogRef.current.querySelectorAll<HTMLElement>('input, a, button');
+        const first = els[0];
+        const last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
       setQuery('');
-      setResults([]);
-    }
-  }, [isOpen]);
+      lastFocus.current?.focus?.();
+    };
+  }, [isOpen, onClose]);
 
-  useEffect(() => {
-    if (query.trim().length >= 2) {
-      setResults(searchPages(query));
-    } else {
-      setResults([]);
-    }
-  }, [query]);
-
-  const handleSelect = (slug: string) => {
-    onNavigate(slug);
-    onClose();
-  };
+  if (!isOpen) return null;
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: 'easeOut' }}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4 bg-black/75"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -6 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#D9E2E8] overflow-hidden flex flex-col max-h-[80vh]"
+    <div className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[10vh]" role="presentation">
+      <div className="absolute inset-0 bg-deep-blue/40 animate-fade-in" onClick={onClose} aria-hidden="true" />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Website durchsuchen"
+        className="relative flex max-h-[78vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg bg-canvas shadow-overlay animate-sheet-in"
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest('a')) onClose();
+        }}
+      >
+        <div className="flex items-center gap-3 border-b border-line px-5 py-4">
+          <Search aria-hidden="true" className="size-5 text-action" />
+          <label htmlFor="site-search" className="sr-only">
+            Suchbegriff
+          </label>
+          <input
+            ref={inputRef}
+            id="site-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="z. B. Mobbing, Kosten, Gespräch vorbereiten"
+            className="w-full bg-transparent text-[1.0625rem] text-body placeholder:text-faint focus:outline-none"
+            autoComplete="off"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-small font-semibold text-action hover:bg-surface-brand"
           >
-            {/* Search Header */}
-            <div className="p-4 border-b border-[#D9E2E8] flex items-center gap-3 bg-[#F6F8FA]">
-              <Search className="w-5 h-5 text-[#155E87]" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Suchen nach Mobbing, Konflikten, Spenden, Notfall, Gesetz..."
-                className="w-full bg-transparent text-base text-[#303030] placeholder-[#80868B] focus:outline-none"
-              />
-              {query && (
-                <button
-                  onClick={() => setQuery('')}
-                  className="p-1 text-[#80868B] hover:text-[#303030] rounded cursor-pointer transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-              <button
-                onClick={onClose}
-                className="px-2.5 py-1 text-xs font-semibold text-[#5F6368] hover:text-[#103F5B] bg-white border border-[#D9E2E8] rounded cursor-pointer transition-colors hover:bg-gray-50 active:scale-95"
-              >
-                ESC
-              </button>
-            </div>
+            Schliessen <X aria-hidden="true" className="size-4" />
+          </button>
+        </div>
 
-            {/* Results List */}
-            <div className="overflow-y-auto p-4 space-y-2 flex-1">
-              {query.trim().length < 2 ? (
-                <div className="py-8 text-center text-[#5F6368]">
-                  <HelpCircle className="w-8 h-8 text-[#155E87] mx-auto mb-2 opacity-60" />
-                  <p className="text-sm font-medium">
-                    Geben Sie mindestens 2 Zeichen ein, um alle 44 Seiten zu durchsuchen.
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-2 mt-4 text-xs">
-                    {['Mobbing', 'Notfall', 'Kosten', 'Spenden', 'Datenschutz', 'Gespräch'].map((tag) => (
-                      <button
-                        key={tag}
-                        onClick={() => setQuery(tag)}
-                        className="px-3 py-1 bg-[#EAF7FF] text-[#155E87] hover:bg-[#155E87] hover:text-white rounded-full transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer font-medium"
-                      >
-                        {tag}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : results.length === 0 ? (
-                <div className="py-8 text-center text-[#5F6368]">
-                  <p className="text-sm font-medium">Keine Ergebnisse für "{query}" gefunden.</p>
-                  <p className="text-xs text-[#80868B] mt-1">
-                    Probieren Sie verwandte Begriffe wie "Konflikt", "Hilfe" oder "Triage".
-                  </p>
-                </div>
-              ) : (
-                <div>
-                  <div className="text-xs font-bold text-[#80868B] uppercase tracking-wider mb-2 px-1">
-                    {results.length} {results.length === 1 ? 'Seite gefunden' : 'Seiten gefunden'}
-                  </div>
-                  {results.map((page) => (
-                    <button
-                      key={page.slug}
-                      onClick={() => handleSelect(page.slug)}
-                      className="w-full text-left p-3.5 rounded-xl hover:bg-[#EAF7FF] transition-all duration-200 border border-transparent hover:border-[#BDE5FF] group cursor-pointer block hover:scale-[1.005] active:scale-[0.995]"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2 text-sm font-bold text-[#103F5B] group-hover:text-[#155E87] transition-colors">
-                          <FileText className="w-4 h-4 text-[#155E87] shrink-0" />
-                          <span>{page.h1}</span>
-                        </div>
-                      </div>
-                      <p className="text-xs text-[#5F6368] line-clamp-2 mt-1.5 pl-6 leading-relaxed">
-                        {page.lead}
-                      </p>
-                      <div className="text-[11px] text-[#155E87] font-semibold mt-2 pl-6 flex items-center gap-1">
-                        <span>{page.slug}</span>
-                        <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all duration-200 group-hover:translate-x-1" />
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
+        <div className="overflow-y-auto px-5 py-4" aria-live="polite">
+          {query.trim().length < 2 ? (
+            <div>
+              <p className="text-small font-semibold text-ink">Häufig gesucht</p>
+              <ul className="mt-2 border-t border-line">
+                {SITUATIONS.slice(0, 5).map((s) => (
+                  <li key={s.id} className="border-b border-line">
+                    <a href={s.topic} className="flex items-center justify-between py-3 text-body hover:text-action">
+                      {s.label}
+                      <ArrowRight aria-hidden="true" className="size-4 text-action" />
+                    </a>
+                  </li>
+                ))}
+                <li className="border-b border-line">
+                  <a href="/hilfe/kosten/" className="flex items-center justify-between py-3 text-body hover:text-action">
+                    Was kostet die Beratung?
+                    <ArrowRight aria-hidden="true" className="size-4 text-action" />
+                  </a>
+                </li>
+              </ul>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          ) : results.length === 0 ? (
+            <div className="py-6">
+              <p className="font-semibold text-ink">Keine Treffer für «{query}».</p>
+              <p className="mt-1 text-small text-subtle">
+                Versuchen Sie einen allgemeineren Begriff – oder{' '}
+                <a href="/kontakt/" className="link">
+                  fragen Sie uns direkt
+                </a>
+                .
+              </p>
+            </div>
+          ) : (
+            <>
+              <p className="text-small text-subtle">
+                {results.length} {results.length === 1 ? 'Seite' : 'Seiten'} gefunden
+              </p>
+              <ul className="mt-2 border-t border-line">
+                {results.map((p) => (
+                  <li key={p.slug} className="border-b border-line">
+                    <a href={p.slug} className="group block py-3.5">
+                      <span className="block font-semibold text-ink group-hover:text-action">{p.h1}</span>
+                      <span className="mt-1 block text-small text-subtle line-clamp-2">{p.metaDescription || p.lead}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
   );
 };

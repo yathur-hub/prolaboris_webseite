@@ -395,7 +395,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
               <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <button
                   onClick={scrollToContact}
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#EE786C] hover:bg-[#D95E55] text-white text-base font-extrabold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer no-uppercase group"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#EE786C] hover:bg-[#D95E55] text-[#303030] text-base font-extrabold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer no-uppercase group"
                 >
                   <Heart className="w-5 h-5" />
                   <span>Jetzt unterstützen</span>
@@ -528,7 +528,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
 
               {/* Card 2: Systemische Belastung */}
               <div className="bg-[#103F5B] text-white p-6 sm:p-8 rounded-2xl shadow-md space-y-4">
-                <div className="flex items-center gap-2 text-[#EE786C] text-sm font-bold">
+                <div className="flex items-center gap-2 text-[#F4C95D] text-sm font-bold">
                   <TrendingUp className="w-4 h-4" />
                   <span>Die Folge: Systemische Belastung</span>
                 </div>
@@ -577,7 +577,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                       : 'bg-[#FAFCFE] border-[#E5E7EB] hover:border-[#EE786C] text-[#5F6368]'
                   }`}
                 >
-                  <span className={`text-xs font-bold block mb-1 ${isActive ? 'text-[#155E87]' : 'text-[#80868B]'}`}>
+                  <span className={`text-xs font-bold block mb-1 ${isActive ? 'text-[#155E87]' : 'text-[#5F6368]'}`}>
                     Level 0{index + 1}
                   </span>
                   <h3 className="font-bold text-sm sm:text-base leading-snug text-[#103F5B] no-uppercase mb-1">
@@ -610,7 +610,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
             </div>
 
             {/* Background Watermark Number */}
-            <div className="absolute top-2 right-4 sm:right-8 opacity-5 font-black text-[100px] sm:text-[180px] text-[#103F5B] pointer-events-none select-none leading-none">
+            <div aria-hidden="true" role="presentation" className="absolute top-2 right-4 sm:right-8 opacity-5 font-black text-[100px] sm:text-[180px] text-[#103F5B] pointer-events-none select-none leading-none">
               0{activeStage + 1}
             </div>
           </div>
@@ -654,7 +654,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
               <div className="flex flex-col sm:flex-row items-center justify-center gap-8 bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] shadow-2xs">
                 <div className="flex items-center gap-4 text-left">
                   <img
-                    src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Team/Portrait%20Yathur.png"
+                    src="/img/team/yathur.webp"
                     alt="Yathur Nathan"
                     className="w-16 h-16 rounded-full object-cover border-2 border-[#155E87]/20 shrink-0"
                   />
@@ -667,7 +667,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                 <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                   <a
                     href={`mailto:yathur.nathan@prolaboris.ch?subject=Interesse an Impact-Investition: ${getFocusLabel(focus)}&body=Guten Tag Herr Nathan, ich interessiere mich für eine strategische Investition in der Höhe von CHF ${amount.toLocaleString()} mit dem Fokus auf ${getFocusLabel(focus)}.`}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#EE786C] hover:bg-[#D95E55] text-white font-bold text-sm rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-xs"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#EE786C] hover:bg-[#D95E55] text-[#303030] font-bold text-sm rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-xs"
                   >
                     <Mail className="w-4 h-4" />
                     <span>Dialog aufnehmen</span>
@@ -720,6 +720,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
 
                   <input
                     type="range"
+                    aria-label="Investitionsvolumen in CHF"
                     min="0"
                     max="4"
                     step="1"
@@ -728,7 +729,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                     className="w-full h-2 bg-[#E5E7EB] rounded-lg appearance-none cursor-pointer accent-[#155E87]"
                   />
 
-                  <div className="flex justify-between text-[11px] font-bold text-[#80868B]">
+                  <div className="flex justify-between text-[11px] font-bold text-[#5F6368]">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <span
                         key={i}
@@ -788,7 +789,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                 </p>
 
                 <div className="space-y-3 pt-2">
-                  <p className="text-xs font-bold text-[#80868B] uppercase tracking-wider">
+                  <p className="text-xs font-bold text-[#5F6368] uppercase tracking-wider">
                     Ziele &amp; Dimensionen
                   </p>
                   <ul className="space-y-2">
@@ -809,7 +810,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                 </div>
 
                 <div className="pt-2">
-                  <p className="text-xs font-bold text-[#80868B] uppercase tracking-wider mb-1">
+                  <p className="text-xs font-bold text-[#5F6368] uppercase tracking-wider mb-1">
                     Ihre Investoren-Rolle
                   </p>
                   <p className="text-sm font-bold text-[#103F5B]">
@@ -820,7 +821,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                 <div className="pt-4 border-t border-[#E5E7EB]">
                   <button
                     onClick={() => setSimulatorStep(2)}
-                    className="w-full py-4 px-6 bg-[#EE786C] hover:bg-[#D95E55] text-white font-extrabold text-base rounded-xl shadow-md transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer no-uppercase flex items-center justify-center gap-2 group"
+                    className="w-full py-4 px-6 bg-[#EE786C] hover:bg-[#D95E55] text-[#303030] font-extrabold text-base rounded-xl shadow-md transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer no-uppercase flex items-center justify-center gap-2 group"
                   >
                     <span>Investitions-Dialog starten</span>
                     <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -919,7 +920,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
 
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
-                    <span className="text-2xl font-black text-[#EE786C]">01.</span>
+                    <span className="text-2xl font-black text-[#F4C95D]">01.</span>
                     <div>
                       <h3 className="text-lg font-bold text-white no-uppercase mb-1">
                         Interdisziplinäres Fachteam
@@ -931,7 +932,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <span className="text-2xl font-black text-[#EE786C]">02.</span>
+                    <span className="text-2xl font-black text-[#F4C95D]">02.</span>
                     <div>
                       <h3 className="text-lg font-bold text-white no-uppercase mb-1">
                         Schlanke Struktur
@@ -944,7 +945,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <span className="text-2xl font-black text-[#EE786C]">03.</span>
+                    <span className="text-2xl font-black text-[#F4C95D]">03.</span>
                     <div>
                       <h3 className="text-lg font-bold text-white no-uppercase mb-1">
                         Gemeinnützig &amp; Steuerbefreit
@@ -992,7 +993,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
               {/* Contact Person Card */}
               <div className="flex items-center gap-4 p-4 bg-white rounded-2xl border border-[#E5E7EB] shadow-2xs">
                 <img
-                  src="https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Team/Portrait%20Yathur.png"
+                  src="/img/team/yathur.webp"
                   alt="Yathur Nathan"
                   className="w-16 h-16 rounded-full object-cover border-2 border-[#155E87]/20 shrink-0"
                 />
@@ -1117,7 +1118,7 @@ export const GrossspenderPageTemplate: React.FC<GrossspenderPageTemplateProps> =
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full py-4 px-6 text-base font-bold text-white bg-[#EE786C] hover:bg-[#D95E55] rounded-xl shadow-md transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer no-uppercase flex items-center justify-center gap-2"
+                      className="w-full py-4 px-6 text-base font-bold text-[#303030] bg-[#EE786C] hover:bg-[#D95E55] rounded-xl shadow-md transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer no-uppercase flex items-center justify-center gap-2"
                     >
                       <Mail className="w-5 h-5" />
                       <span>Gespräch vereinbaren</span>

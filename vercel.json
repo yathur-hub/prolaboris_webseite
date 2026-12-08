@@ -1,8 +1,57 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/über-pro-laboris", "destination": "/ueber-uns/", "permanent": true },
+    { "source": "/%C3%BCber-pro-laboris", "destination": "/ueber-uns/", "permanent": true },
+    { "source": "/ueber-pro-laboris", "destination": "/ueber-uns/", "permanent": true },
+    { "source": "/mitwirkung", "destination": "/unterstuetzen/", "permanent": true },
+    { "source": "/kopie-von-mitwirkung", "destination": "/unterstuetzen/transparenz-und-faq/", "permanent": true },
+    { "source": "/kopie-von-mitwirkung-1", "destination": "/rechtliches/", "permanent": true },
+    { "source": "/cookie-richtlinie", "destination": "/rechtliches/", "permanent": true },
+    { "source": "/impulse", "destination": "/wissen/", "permanent": true },
+    { "source": "/impulse/tags/:tag", "destination": "/wissen/", "permanent": true },
+    { "source": "/post/go-live-von-pro-laboris", "destination": "/ueber-uns/mission-und-vision/", "permanent": true },
+    { "source": "/post/die-perfekte-work-life-balance", "destination": "/wissen/impulse/die-perfekte-work-life-balance/", "permanent": true },
+    { "source": "/post/zuhören-helfen-und-einen-unterschied-machen", "destination": "/wissen/impulse/zuhoeren-helfen-und-einen-unterschied-machen/", "permanent": true },
+    { "source": "/post/zuh%C3%B6ren-helfen-und-einen-unterschied-machen", "destination": "/wissen/impulse/zuhoeren-helfen-und-einen-unterschied-machen/", "permanent": true },
+    { "source": "/post/psychische-gesundheit-als-wettbewerbsvorteil-warum-unternehmen-jetzt-handeln-müssen", "destination": "/wissen/impulse/psychische-gesundheit-als-wettbewerbsvorteil/", "permanent": true },
+    { "source": "/post/psychische-gesundheit-als-wettbewerbsvorteil-warum-unternehmen-jetzt-handeln-m%C3%BCssen", "destination": "/wissen/impulse/psychische-gesundheit-als-wettbewerbsvorteil/", "permanent": true },
+    { "source": "/post/:slug", "destination": "/wissen/", "permanent": true },
+    { "source": "/blog", "destination": "/wissen/", "permanent": true },
+    { "source": "/datenschutz", "destination": "/ueber-uns/datenschutz/", "permanent": true },
+    { "source": "/impressum", "destination": "/rechtliches/", "permanent": true }
+  ],
   "rewrites": [
     {
-      "source": "/((?!.*\\.).*)",
-      "destination": "/index.html"
+      "source": "/robots.txt",
+      "has": [{ "type": "host", "value": "(?<sub>.*)\\.vercel\\.app" }],
+      "destination": "/robots-staging.txt"
+    },
+    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(?<sub>.*)\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
   ]
 }

@@ -28,7 +28,7 @@ export const unterstuetzenPages: PageData[] = [
         title: 'Warum Pro Laboris auf Unterstützung angewiesen ist',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/45_unterstuetzen_spenden_und_foerderbeitraege_illustration.png',
+          url: '/img/illustrations/45_unterstuetzen_spenden_und_foerderbeitraege_illustration.webp',
           alt: 'Illustration: Zwei Hände halten gemeinsam ein schützendes Dach über ein Symbol für Arbeit und Gesundheit.'
         },
         content: [
@@ -334,7 +334,7 @@ export const unterstuetzenPages: PageData[] = [
         title: 'Was Unterstützung in besonderen Härtefällen bedeutet',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/43_unterstuetzen_haertefaelle_illustration.png',
+          url: '/img/illustrations/43_unterstuetzen_haertefaelle_illustration.webp',
           alt: 'Illustration: Schutzgebende Hände halten behutsam eine Münze über einem Auffangnetz.'
         },
         content: [
@@ -532,7 +532,7 @@ export const unterstuetzenPages: PageData[] = [
         title: 'Einmalig spenden',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/45_unterstuetzen_spenden_und_foerderbeitraege_illustration.png',
+          url: '/img/illustrations/45_unterstuetzen_spenden_und_foerderbeitraege_illustration.webp',
           alt: 'Illustration: Eine Hand legt ein Herz-Symbol in eine transparente Spendenbox.'
         },
         content: [
@@ -642,7 +642,7 @@ export const unterstuetzenPages: PageData[] = [
         title: 'Warum institutionelle Partnerschaften für Pro Laboris wichtig sind',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/46_unterstuetzen_unternehmen_und_stiftungen_illustration.png',
+          url: '/img/illustrations/46_unterstuetzen_unternehmen_und_stiftungen_illustration.webp',
           alt: 'Illustration: Zwei Personen im Business-Kontext reichen sich ruhig die Hand vor einem Gebäude-Silhouetten-Hintergrund.'
         },
         content: [
@@ -708,7 +708,8 @@ export const unterstuetzenPages: PageData[] = [
       { title: 'Wie wir Qualität sichern', url: '/ueber-uns/qualitaetssicherung-und-governance/' },
       { title: 'Der gesellschaftliche Bedarf im Überblick', url: '/unterstuetzen/versorgungsluecke/' },
       { title: 'Unser Aufbaustatus und unsere Roadmap', url: '/ueber-uns/wirkung-und-roadmap/' },
-      { title: 'Alle Förderwege im Überblick', url: '/unterstuetzen/' }
+      { title: 'Alle Förderwege im Überblick', url: '/unterstuetzen/' },
+      { title: 'Impuls: Psychische Gesundheit als Wettbewerbsvorteil', url: '/wissen/impulse/psychische-gesundheit-als-wettbewerbsvorteil/' }
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
@@ -743,7 +744,7 @@ export const unterstuetzenPages: PageData[] = [
         title: 'Wie Pro Laboris Mittel verwendet',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/08_betroffene_kosten_illustration.png',
+          url: '/img/illustrations/08_betroffene_kosten_illustration.webp',
           alt: 'Illustration: Eine Person sitzt an einem Tisch mit einem offen aufgeschlagenen Buch, die Hände offen sichtbar.'
         },
         content: [
@@ -829,6 +830,7 @@ export const unterstuetzenPages: PageData[] = [
   {
     slug: '/unterstuetzen/grossspender/',
     filename: '48_unterstuetzen_grossspender.txt',
+    noindex: true,
     title: 'Grossspender & Stiftungen | Pro Laboris',
     metaTitle: 'Grossspender, Stiftungen & Unternehmen | Pro Laboris',
     metaDescription: 'Strategische Partnerschaften, Philanthropie & Return on Prevention. Werden Sie Partner bei Pro Laboris und fördern Sie unabhängige Arbeitsplatz-Prävention.',
@@ -853,7 +855,7 @@ export const unterstuetzenPages: PageData[] = [
         title: 'Der Case for Support',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Team/Portrait%20Yathur.png',
+          url: '/img/team/yathur.webp',
           alt: 'Portrait Grossspender & Stiftungen Ansprechperson'
         },
         content: [

@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# generiert in prebuild (scripts/generate-seo.ts)
+public/sitemap.xml
+public/robots.txt
+public/robots-staging.txt

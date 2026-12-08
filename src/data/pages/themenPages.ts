@@ -4,7 +4,7 @@ export const themenPages: PageData[] = [
   {
     slug: '/themen/',
     headerImage: {
-      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
+      url: '/img/illustrations/10_themen_illustration_abstrakt.webp',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '10_themen_mobbing.txt',
@@ -64,13 +64,13 @@ export const themenPages: PageData[] = [
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
-      { title: 'Themen', url: '/themen/' }
+      { title: 'Ihre Situation', url: '/themen/' }
     ]
   },
   {
     slug: '/themen/mobbing/',
     headerImage: {
-      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
+      url: '/img/illustrations/10_themen_illustration_abstrakt.webp',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '10_themen_mobbing.txt',
@@ -206,14 +206,14 @@ export const themenPages: PageData[] = [
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
-      { title: 'Themen', url: '/themen/' },
+      { title: 'Ihre Situation', url: '/themen/' },
       { title: 'Mobbing', url: '/themen/mobbing/' }
     ]
   },
   {
     slug: '/themen/konflikte-am-arbeitsplatz/',
     headerImage: {
-      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
+      url: '/img/illustrations/10_themen_illustration_abstrakt.webp',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '11_themen_konflikte_am_arbeitsplatz.txt',
@@ -339,14 +339,14 @@ export const themenPages: PageData[] = [
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
-      { title: 'Themen', url: '/themen/' },
+      { title: 'Ihre Situation', url: '/themen/' },
       { title: 'Konflikte am Arbeitsplatz', url: '/themen/konflikte-am-arbeitsplatz/' }
     ]
   },
   {
     slug: '/themen/diskriminierung/',
     headerImage: {
-      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
+      url: '/img/illustrations/10_themen_illustration_abstrakt.webp',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '12_themen_diskriminierung.txt',
@@ -418,7 +418,7 @@ export const themenPages: PageData[] = [
           '• Wiederholt sich ein bestimmtes Muster – etwa bei Beförderungen, Aufgabenverteilung oder im Kommunikationston?',
           '• Wurden mir für eine Ungleichbehandlung nachvollziehbare, sachliche Gründe genannt?',
           '• Erlebe ich abwertende Bemerkungen, die sich auf mein Geschlecht, meine Herkunft, mein Alter oder ein anderes persönliches Merkmal beziehen?',
-          'Wenn Sie mehrere dieser Fragen mit Ja beantworten, kann es sich lohnen, die Situation genauer einzuoardnen – auch wenn Sie noch nicht sicher sind, ob es sich rechtlich um Diskriminierung handelt.'
+          'Wenn Sie mehrere dieser Fragen mit Ja beantworten, kann es sich lohnen, die Situation genauer einzuordnen – auch wenn Sie noch nicht sicher sind, ob es sich rechtlich um Diskriminierung handelt.'
         ]
       },
       {
@@ -428,7 +428,7 @@ export const themenPages: PageData[] = [
           '• Dokumentieren Sie Vorfälle möglichst zeitnah: Datum, Situation, beteiligte Personen, Ihr Eindruck.',
           '• Prüfen Sie, ob eine interne Anlaufstelle (HR, Gleichstellungsbeauftragte, Vertrauensperson) für Sie ein sinnvoller erster Schritt ist.',
           '• Holen Sie sich zusätzlich eine unabhängige Einschätzung, insbesondere wenn Sie unsicher sind, ob und wie Sie weiter vorgehen möchten.',
-          'Pro Laboris hilft Ihnen, Ihre Situation kostenlos und unabhängig einzuoardnen, und vermittelt Sie bei Bedarf an Fachpersonen aus Recht, Psychologie oder Laufbahnberatung – ohne dass daraus automatisch ein rechtliches Verfahren entsteht.'
+          'Pro Laboris hilft Ihnen, Ihre Situation kostenlos und unabhängig einzuordnen, und vermittelt Sie bei Bedarf an Fachpersonen aus Recht, Psychologie oder Laufbahnberatung – ohne dass daraus automatisch ein rechtliches Verfahren entsteht.'
         ]
       }
     ],
@@ -469,14 +469,14 @@ export const themenPages: PageData[] = [
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
-      { title: 'Themen', url: '/themen/' },
+      { title: 'Ihre Situation', url: '/themen/' },
       { title: 'Diskriminierung', url: '/themen/diskriminierung/' }
     ]
   },
   {
     slug: '/themen/sexuelle-belaestigung/',
     headerImage: {
-      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
+      url: '/img/illustrations/10_themen_illustration_abstrakt.webp',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '13_themen_sexuelle_belaestigung.txt',
@@ -569,7 +569,7 @@ export const themenPages: PageData[] = [
           '• Dokumentieren Sie, wenn möglich, was, wann und mit wem geschehen ist – das kann später hilfreich sein, ist aber keine Voraussetzung für ein Erstgespräch.',
           '• Prüfen Sie, welche internen Meldewege (Vorgesetzte, HR, Vertrauensperson) für Sie infrage kommen, und holen Sie sich zusätzlich eine unabhängige Einschätzung, wenn Sie unsicher sind.',
           '• Bei akuten Übergriffen oder wenn Sie sich in Gefahr befinden, informieren Sie sich zusätzlich über Notfallkontakte.',
-          'Pro Laboris hilft Ihnen, kostenlos und vertraulich, Ihre Situation einzuoardnen – unabhängig davon, ob Sie bereits einen formellen Schritt in Betracht ziehen oder zunächst nur Klarheit gewinnen möchten.'
+          'Pro Laboris hilft Ihnen, kostenlos und vertraulich, Ihre Situation einzuordnen – unabhängig davon, ob Sie bereits einen formellen Schritt in Betracht ziehen oder zunächst nur Klarheit gewinnen möchten.'
         ]
       }
     ],
@@ -585,7 +585,7 @@ export const themenPages: PageData[] = [
       },
       {
         question: 'Muss ich sicher sein, dass es "wirklich" sexuelle Belästigung war, bevor ich mich melde?',
-        answer: 'Nein. Sie müssen Ihre Erfahrung vorab nicht rechtlich einordnen können, um Unterstützung zu suchen. Im Erstgespräch bei Pro Laboris helfen wir Ihnen, die Situation gemeinsam einzuoardnen.'
+        answer: 'Nein. Sie müssen Ihre Erfahrung vorab nicht rechtlich einordnen können, um Unterstützung zu suchen. Im Erstgespräch bei Pro Laboris helfen wir Ihnen, die Situation gemeinsam einzuordnen.'
       },
       {
         question: 'Warum habe ich in der Situation selbst nicht reagiert – ist das ungewöhnlich?',
@@ -615,14 +615,14 @@ export const themenPages: PageData[] = [
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
-      { title: 'Themen', url: '/themen/' },
+      { title: 'Ihre Situation', url: '/themen/' },
       { title: 'Sexuelle Belästigung', url: '/themen/sexuelle-belaestigung/' }
     ]
   },
   {
     slug: '/themen/machtmissbrauch/',
     headerImage: {
-      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
+      url: '/img/illustrations/10_themen_illustration_abstrakt.webp',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '14_themen_machtmissbrauch.txt',
@@ -698,7 +698,7 @@ export const themenPages: PageData[] = [
           '• Dokumentieren Sie konkrete Vorfälle: Was wurde gesagt oder entschieden, wann, in welchem Zusammenhang?',
           '• Prüfen Sie, ob eine interne Stelle, die nicht der betroffenen Führungsperson unterstellt ist, für Sie ein sinnvoller erster Schritt sein könnte.',
           '• Holen Sie sich eine unabhängige, arbeitgeberexterne Einschätzung, besonders wenn Sie sich innerhalb der Organisation nicht sicher fühlen, offen zu sprechen.',
-          'Pro Laboris hilft Ihnen, Ihre Situation kostenlos, vertraulich und unabhängig von Ihrem Arbeitgeber einzuoardnen, und vermittelt Sie bei Bedarf an passende Fachpersonen.'
+          'Pro Laboris hilft Ihnen, Ihre Situation kostenlos, vertraulich und unabhängig von Ihrem Arbeitgeber einzuordnen, und vermittelt Sie bei Bedarf an passende Fachpersonen.'
         ]
       }
     ],
@@ -726,7 +726,7 @@ export const themenPages: PageData[] = [
       },
       {
         question: 'Muss ich vorab sicher sein, dass es sich um Machtmissbrauch handelt?',
-        answer: 'Nein. Im Erstgespräch helfen wir Ihnen, Ihre Situation einzuoardnen, unabhängig davon, wie eindeutig sie sich für Sie selbst darstellt.'
+        answer: 'Nein. Im Erstgespräch helfen wir Ihnen, Ihre Situation einzuordnen, unabhängig davon, wie eindeutig sie sich für Sie selbst darstellt.'
       }
     ],
     internalLinks: [
@@ -740,14 +740,14 @@ export const themenPages: PageData[] = [
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
-      { title: 'Themen', url: '/themen/' },
+      { title: 'Ihre Situation', url: '/themen/' },
       { title: 'Machtmissbrauch', url: '/themen/machtmissbrauch/' }
     ]
   },
   {
     slug: '/themen/psychische-belastung-und-stress/',
     headerImage: {
-      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
+      url: '/img/illustrations/10_themen_illustration_abstrakt.webp',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '15_themen_psychische_belastung_und_stress.txt',
@@ -817,7 +817,7 @@ export const themenPages: PageData[] = [
         sectionType: 'default',
         content: [
           'Ein hilfreicher Ansatz aus der Stressforschung (nach Lazarus, zitiert in Reif/Spieß/Stadler, "Effektiver Umgang mit Stress", Springer, 2018) sind zwei einfache Fragen, die Sie sich in einer belastenden Situation stellen können:',
-          '"Was steht für mich auf dem Spiel?" – Diese Frage hilft, die eigene Betroffenheit realistisch einzuoardnen: Wie bedeutsam ist diese Situation tatsächlich für mein Wohlbefinden, meine Gesundheit, meine berufliche Zukunft?',
+          '"Was steht für mich auf dem Spiel?" – Diese Frage hilft, die eigene Betroffenheit realistisch einzuordnen: Wie bedeutsam ist diese Situation tatsächlich für mein Wohlbefinden, meine Gesundheit, meine berufliche Zukunft?',
           '"Was kann ich tun?" – Diese Frage lenkt den Blick auf mögliche Handlungsspielräume – auch kleine. Nicht jede Belastung lässt sich vollständig auflösen, aber häufig gibt es Ansatzpunkte, die eigene Situation zumindest teilweise zu verbessern.'
         ]
       },
@@ -855,7 +855,7 @@ export const themenPages: PageData[] = [
       },
       {
         question: 'Kann Pro Laboris mir eine Diagnose stellen oder eine Krankschreibung ausstellen?',
-        answer: 'Nein. Pro Laboris stellt keine medizinischen oder psychologischen Diagnosen und stellt keine Krankschreibungen aus. Wir helfen Ihnen einzuoardnen, ob und welche fachliche Unterstützung – etwa ärztlich oder psychotherapeutisch – für Sie sinnvoll sein könnte, und vermitteln Sie bei Bedarf entsprechend weiter.'
+        answer: 'Nein. Pro Laboris stellt keine medizinischen oder psychologischen Diagnosen und stellt keine Krankschreibungen aus. Wir helfen Ihnen einzuordnen, ob und welche fachliche Unterstützung – etwa ärztlich oder psychotherapeutisch – für Sie sinnvoll sein könnte, und vermitteln Sie bei Bedarf entsprechend weiter.'
       },
       {
         question: 'Was, wenn die Belastung vor allem mit einer bestimmten Situation am Arbeitsplatz zusammenhängt, etwa einem Konflikt?',
@@ -877,14 +877,14 @@ export const themenPages: PageData[] = [
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
-      { title: 'Themen', url: '/themen/' },
+      { title: 'Ihre Situation', url: '/themen/' },
       { title: 'Psychische Belastung & Stress', url: '/themen/psychische-belastung-und-stress/' }
     ]
   },
   {
     slug: '/themen/arbeitsplatzbezogene-arbeitsunfaehigkeit/',
     headerImage: {
-      url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/10_themen_illustration_abstrakt.png',
+      url: '/img/illustrations/10_themen_illustration_abstrakt.webp',
       alt: 'Illustration: Abstrakte Formen und harmonische Bögen verbinden sich sanft miteinander.'
     },
     filename: '16_themen_arbeitsplatzbezogene_arbeitsunfaehigkeit.txt',
@@ -952,7 +952,7 @@ export const themenPages: PageData[] = [
         title: 'Was können Sie oder Ihre Ärztin/Ihr Arzt jetzt tun?',
         sectionType: 'neutral',
         content: [
-          'Wenn Sie krankgeschrieben sind und vermuten, dass Ihre Arbeitsunfähigkeit eng mit Ihrer konkreten Arbeitsplatzsituation zusammenhängt, kann es hilfreich sein, diese Situation zusätzlich zur ärztlichen Behandlung unabhängig einzuoardnen. Das gilt auch für Ärztinnen und Ärzte, die eine Patientin oder einen Patienten mit einer solchen Situation begleiten: Eine ergänzende, interdisziplinäre Einordnung kann helfen, gemeinsam mit der betroffenen Person Wege zu finden, die über die medizinische Behandlung hinausgehen.',
+          'Wenn Sie krankgeschrieben sind und vermuten, dass Ihre Arbeitsunfähigkeit eng mit Ihrer konkreten Arbeitsplatzsituation zusammenhängt, kann es hilfreich sein, diese Situation zusätzlich zur ärztlichen Behandlung unabhängig einzuordnen. Das gilt auch für Ärztinnen und Ärzte, die eine Patientin oder einen Patienten mit einer solchen Situation begleiten: Eine ergänzende, interdisziplinäre Einordnung kann helfen, gemeinsam mit der betroffenen Person Wege zu finden, die über die medizinische Behandlung hinausgehen.',
           'Pro Laboris ersetzt keine ärztliche oder psychotherapeutische Behandlung, ergänzt sie aber um eine unabhängige Einordnung der Arbeitsplatzsituation und vermittelt bei Bedarf an passende Fachpersonen aus Recht, Psychologie oder Laufbahnberatung.'
         ]
       }
@@ -969,7 +969,7 @@ export const themenPages: PageData[] = [
       },
       {
         question: 'Kann Pro Laboris eine Krankschreibung ausstellen oder verlängern?',
-        answer: 'Nein. Pro Laboris ist keine medizinische Stelle und stellt keine Krankschreibungen aus. Wir helfen Ihnen, die Arbeitsplatzsituation neben der ärztlichen Behandlung einzuoardnen.'
+        answer: 'Nein. Pro Laboris ist keine medizinische Stelle und stellt keine Krankschreibungen aus. Wir helfen Ihnen, die Arbeitsplatzsituation neben der ärztlichen Behandlung einzuordnen.'
       },
       {
         question: 'Löst eine längere Krankschreibung mein Problem am Arbeitsplatz?',
@@ -994,7 +994,7 @@ export const themenPages: PageData[] = [
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
-      { title: 'Themen', url: '/themen/' },
+      { title: 'Ihre Situation', url: '/themen/' },
       { title: 'Arbeitsplatzbezogene Arbeitsunfähigkeit', url: '/themen/arbeitsplatzbezogene-arbeitsunfaehigkeit/' }
     ]
   }

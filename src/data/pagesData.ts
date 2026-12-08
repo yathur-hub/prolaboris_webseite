@@ -5,6 +5,7 @@ import { themenPages } from './pages/themenPages';
 import { wissenPages } from './pages/wissenPages';
 import { unterstuetzenPages } from './pages/unterstuetzenPages';
 import { ueberPages } from './pages/ueberPages';
+import { archivPages } from './pages/archivPages';
 
 export const ALL_PAGES: PageData[] = [
   ...startPages,
@@ -12,7 +13,8 @@ export const ALL_PAGES: PageData[] = [
   ...themenPages,
   ...wissenPages,
   ...unterstuetzenPages,
-  ...ueberPages
+  ...ueberPages,
+  ...archivPages
 ];
 
 // Helper map for fast lookup by slug
@@ -34,6 +36,7 @@ export function searchPages(query: string): PageData[] {
   const q = query.toLowerCase().trim();
   
   return ALL_PAGES.filter((page) => {
+    if (page.noindex) return false;
     return (
       page.title.toLowerCase().includes(q) ||
       page.h1.toLowerCase().includes(q) ||

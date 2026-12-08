@@ -1,195 +1,190 @@
 import React from 'react';
 import { PageData } from '../../types';
-import { Breadcrumb } from '../Breadcrumb';
-import { FaqAccordion } from '../FaqAccordion';
-import { CtaSection } from '../CtaSection';
-import { QuickJumpNav } from '../QuickJumpNav';
-import { SectionContentRenderer } from '../SectionContentRenderer';
-import { ArrowRight, FileText, AlertCircle, Sparkles, PhoneCall } from 'lucide-react';
+import { ContentSections, slugify } from '../SectionContentRenderer';
+import { Button, EmergencyNotice, Faq, LinkList, NextSteps, PageHeader } from '../ui';
+import { getNextSteps, getSituationForSlug, getWorld, WorldId } from '../../data/journeys';
+
+/**
+ * Standard-Template für Informations-, Themen-, Hilfe-, Vertrauens- und Organisationsseiten.
+ * Aufbau (Progressive Disclosure):
+ *   Seitenkopf → (Themenseite: «Kurz gesagt») → Inhaltsverzeichnis + Inhalt
+ *   → Häufige Fragen → Passend dazu → Ihr nächster Schritt
+ */
+
+export const WORLD_LABEL: Record<WorldId, string> = {
+  start: '',
+  hilfe: 'Hilfe finden',
+  themen: 'Ihre Situation',
+  wissen: 'Wissen',
+  unterstuetzen: 'Unterstützen',
+  ueber: 'Über Pro Laboris',
+  kontakt: 'Kontakt',
+  rechtliches: 'Rechtliches',
+};
+
+/** Inhaltsverzeichnis – Desktop: sticky Seitenleiste, Mobile: aufklappbar */
+export const TableOfContents: React.FC<{ titles: string[] }> = ({ titles }) => {
+  if (titles.length < 3) return null;
+  const list = (
+    <ol className="space-y-1 border-l border-line">
+      {titles.map((t) => (
+        <li key={t}>
+          <a
+            href={`#${slugify(t)}`}
+            className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-small text-subtle hover:border-action hover:text-action"
+          >
+            {t}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+  return (
+    <>
+      <details className="lg:hidden rounded-md bg-surface px-5 py-4">
+        <summary className="cursor-pointer font-semibold text-ink">Inhalt dieser Seite</summary>
+        <div className="mt-4">{list}</div>
+      </details>
+      <nav aria-label="Inhalt dieser Seite" className="hidden lg:block sticky top-32">
+        <p className="mb-3 text-small font-semibold text-ink">Auf dieser Seite</p>
+        {list}
+      </nav>
+    </>
+  );
+};
+
+/** Level 1 auf Themenseiten: Wiedererkennen + Einordnen, bevor die Vertiefung beginnt */
+const InBrief: React.FC<{ slug: string }> = ({ slug }) => {
+  const s = getSituationForSlug(slug);
+  if (!s || s.topic !== slug) return null;
+  return (
+    <section aria-labelledby="kurz-gesagt" className="rounded-lg bg-surface-brand p-6 sm:p-8">
+      <h2 id="kurz-gesagt" className="text-h3 font-bold">
+        Kurz gesagt
+      </h2>
+      <p className="mt-3 text-body">{s.framing}</p>
+      <p className="mt-5 text-small font-semibold text-ink">Typische Anzeichen</p>
+      <ul className="mt-2 space-y-1.5">
+        {s.signs.map((x) => (
+          <li key={x} className="relative pl-6">
+            <span aria-hidden="true" className="absolute left-0 top-[0.72em] h-0.5 w-3 rounded bg-brand-coral" />
+            {x}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-5 text-small text-subtle">
+        Unten finden Sie eine ausführliche Einordnung. Sie können aber auch direkt{' '}
+        <a href="/kontakt/" className="link">
+          eine kostenlose Beratung anfragen
+        </a>
+        .
+      </p>
+    </section>
+  );
+};
 
 interface StandardPageTemplateProps {
   page: PageData;
-  onNavigate: (slug: string) => void;
+  /** Zusatzblock nach dem Inhalt (z. B. Beitragsliste einer Wissenskategorie) */
+  extra?: React.ReactNode;
+  kicker?: string;
 }
 
-export const StandardPageTemplate: React.FC<StandardPageTemplateProps> = ({
-  page,
-  onNavigate,
-}) => {
-  const jumpSections = page.sections.map((sec, idx) => ({
-    title: sec.title,
-    id: `section-${idx}`,
-  }));
+export const StandardPageTemplate: React.FC<StandardPageTemplateProps> = ({ page, extra, kicker }) => {
+  const world = getWorld(page.slug);
+  const situation = getSituationForSlug(page.slug);
+  const showSafety = page.hasEmergencyNotice || (situation?.safetyNote && situation.topic === page.slug);
+  const isSupport = world === 'unterstuetzen';
+  // Wiederholte, rein dekorative Illustration auf allen Themenseiten nicht im Kopf zeigen
+  const headerImage =
+    page.headerImage && !page.headerImage.url.includes('10_themen_illustration_abstrakt') ? page.headerImage : undefined;
+
+  const actions =
+    world === 'hilfe' || world === 'themen' ? (
+      <>
+        <Button href="/kontakt/" arrow>
+          Beratung anfragen
+        </Button>
+        {world === 'themen' && (
+          <Button href="/hilfe/so-funktioniert-die-unterstuetzung/" variant="secondary">
+            So läuft die Unterstützung ab
+          </Button>
+        )}
+      </>
+    ) : isSupport && page.slug !== '/unterstuetzen/spenden/' ? (
+      <Button href="/unterstuetzen/spenden/" variant="emotional" arrow>
+        Jetzt spenden
+      </Button>
+    ) : null;
+
+  const related = page.internalLinks.filter((l) => l.url !== '/kontakt/' && l.url !== page.slug);
+  const steps = getNextSteps(page.slug);
+  const intro = page.ctaBlock?.text && page.ctaBlock.text.length < 260 ? page.ctaBlock.text : undefined;
 
   return (
-    <div className="w-full bg-white pb-20">
-      {/* Top Hero Container */}
-      <div className="relative bg-gradient-to-b from-[#FAFCFE] via-white to-white border-b border-[#E5E7EB]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-10">
-          {/* Breadcrumb Navigation */}
-          <Breadcrumb items={page.breadcrumbs || []} onNavigate={onNavigate} />
+    <>
+      <PageHeader
+        breadcrumbs={page.breadcrumbs}
+        kicker={kicker ?? WORLD_LABEL[world]}
+        title={page.h1}
+        lead={page.lead}
+        actions={actions}
+        tone={isSupport ? 'warm' : 'brand'}
+        aside={
+          headerImage ? (
+            <img
+              src={headerImage.url}
+              alt={headerImage.alt}
+              loading="eager"
+              decoding="async"
+              className="w-full max-w-md mx-auto rounded-lg"
+            />
+          ) : undefined
+        }
+      />
 
-          {/* Emergency Notice Banner if applicable */}
-          {page.hasEmergencyNotice && (
-            <div className="bg-[#FFF7DE] border border-[#F4C95D] rounded-xl p-4 my-6 flex items-start gap-3.5 text-sm text-[#303030] shadow-xs">
-              <AlertCircle className="w-5 h-5 text-[#EE786C] shrink-0 mt-0.5" />
-              <div>
-                <span className="font-bold text-[#103F5B]">Notfall-Hinweis:</span> Bei einem akuten Notfall wenden Sie sich bitte direkt an eine lokale Notfallstelle (Tel. 143 / 144).
-                <div className="mt-1">
-                  <a
-                    href="/hilfe/grenzen-und-notfaelle/"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/hilfe/grenzen-und-notfaelle/');
-                    }}
-                    className="text-[#155E87] underline font-semibold hover:text-[#103F5B] transition-colors"
-                  >
-                    Notfallkontakte und Grenzen des Angebots ansehen
-                  </a>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Hero Header with Abstract SVG Background Mesh */}
-          <header className="relative my-6 pt-4 pb-4">
-            {/* Abstract Organic Accent Element in Background */}
-            <div className="absolute right-0 top-0 w-72 h-72 bg-gradient-to-br from-[#EAF7FF] via-[#BDE5FF]/20 to-transparent rounded-full blur-2xl pointer-events-none -z-10 opacity-70" />
-
-            <div className="max-w-3xl space-y-6">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#103F5B] tracking-tight leading-[1.15] no-uppercase">
-                {page.h1}
-              </h1>
-
-              <p className="text-lg sm:text-xl text-[#374151] leading-relaxed font-normal">
-                {page.lead}
-              </p>
-
-              {/* Single Primary Coral CTA Button */}
-              <div className="pt-2">
-                <button
-                  onClick={() => onNavigate('/kontakt/')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#EE786C] hover:bg-[#D95E55] text-white text-sm font-bold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer no-uppercase group"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>Jetzt Vertraulich Kontakt Aufnehmen</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </button>
-              </div>
-            </div>
-
-            {page.headerImage && (
-              <div className="mt-8 rounded-2xl overflow-hidden bg-[#FAFCFE] border border-[#E5E7EB] aspect-[21/9] sm:aspect-[24/9] w-full relative">
-                <img
-                  src={page.headerImage.url}
-                  alt={page.headerImage.alt}
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-          </header>
-
-          {/* Quick Jump Navigation ("Auf einen Blick") */}
-          {jumpSections.length > 1 && <QuickJumpNav sections={jumpSections} />}
+      <div className="container-wide section-y-sm">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <aside className="lg:col-span-3 lg:order-1 order-1">
+            <TableOfContents titles={page.sections.map((s) => s.title)} />
+          </aside>
+          <div className="lg:col-span-8 lg:col-start-5 order-2 space-y-12">
+            {showSafety && <EmergencyNotice />}
+            <InBrief slug={page.slug} />
+            <ContentSections sections={page.sections} />
+          </div>
         </div>
       </div>
 
-      {/* Main Content Area */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-        {page.sections.map((section, idx) => {
-          const type = section.sectionType || 'default';
+      {extra}
 
-          // Single Dark Full-Bleed Section per page for high-impact contrast moment
-          if (type === 'dark') {
-            return (
-              <section
-                key={idx}
-                id={`section-${idx}`}
-                className="w-full bg-[#103F5B] text-white p-8 sm:p-12 rounded-3xl my-10 relative overflow-hidden shadow-md scroll-mt-20"
-              >
-                <div className="space-y-4 max-w-3xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-[#BDE5FF] rounded-md text-xs font-semibold tracking-wider uppercase border border-white/10">
-                    <Sparkles className="w-3.5 h-3.5 text-[#EE786C]" />
-                    <span>Zentrale Erkenntnis</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight no-uppercase">
-                    {section.title}
-                  </h2>
-                  <div className="space-y-4 text-base sm:text-lg text-[#EAF7FF] leading-relaxed font-normal">
-                    {section.content.map((paragraph, pIdx) => (
-                      <p key={pIdx}>{paragraph}</p>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            );
-          }
-
-          return (
-            <SectionContentRenderer
-              key={idx}
-              sectionId={`section-${idx}`}
-              title={section.title}
-              content={section.content}
-              sectionType={section.sectionType}
-              image={section.image}
-            />
-          );
-        })}
-      </div>
-
-      {/* Footer / FAQ / CTA / Links */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        {/* FAQ Accordion */}
-        {page.faqs && page.faqs.length > 0 && <FaqAccordion faqs={page.faqs} />}
-
-        {/* Primary Call-To-Action Block */}
-        {page.ctaBlock && (
-          <CtaSection
-            text={page.ctaBlock.text}
-            primaryButtonText={page.ctaBlock.primaryButtonText}
-            primaryButtonUrl={page.ctaBlock.primaryButtonUrl}
-            secondaryButtonText={page.ctaBlock.secondaryButtonText}
-            secondaryButtonUrl={page.ctaBlock.secondaryButtonUrl}
-            onNavigate={onNavigate}
-          />
-        )}
-
-        {/* Related Topic Links */}
-        {page.internalLinks && page.internalLinks.length > 0 && (
-          <div className="my-14 pt-10 border-t border-[#E5E7EB]">
-            <h3 className="text-xl font-bold text-[#103F5B] mb-6 flex items-center gap-2.5 no-uppercase">
-              <FileText className="w-5 h-5 text-[#155E87]" />
-              <span>Weiterführende Themen &amp; Hilfeseiten</span>
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {page.internalLinks.map((link, idx) => (
-                <a
-                  key={idx}
-                  href={link.url}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(link.url);
-                  }}
-                  className="group p-5 bg-white border border-[#E5E7EB] rounded-2xl hover:border-[#155E87]/40 hover:bg-[#FAFCFE] transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] shadow-2xs hover:shadow-md block cursor-pointer"
-                >
-                  <div className="flex items-center justify-between text-base font-bold text-[#103F5B] group-hover:text-[#155E87] transition-colors">
-                    <span>{link.title}</span>
-                    <ArrowRight className="w-4 h-4 text-[#EE786C] transition-transform duration-200 group-hover:translate-x-1" />
-                  </div>
-                  {link.description && (
-                    <p className="text-xs text-[#6B7280] mt-2 line-clamp-2 leading-relaxed">
-                      {link.description}
-                    </p>
-                  )}
-                </a>
-              ))}
+      {page.faqs && page.faqs.length > 0 && (
+        <section className="section-y-sm border-t border-line">
+          <div className="container-wide grid lg:grid-cols-12">
+            <div className="lg:col-span-8 lg:col-start-5">
+              <Faq faqs={page.faqs} />
             </div>
           </div>
-        )}
-      </div>
-    </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section className="section-y-sm border-t border-line" aria-labelledby="passend-dazu">
+          <div className="container-wide grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 id="passend-dazu" className="text-h2 font-bold">
+                Passend dazu
+              </h2>
+              <p className="mt-3 text-body text-subtle">Ausgewählte Seiten, die an dieses Thema anschliessen.</p>
+            </div>
+            <div className="lg:col-span-8">
+              <LinkList items={related.map((l) => ({ url: l.url, title: l.title || undefined }))} columns={related.length > 4 ? 2 : 1} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <NextSteps steps={steps} intro={intro} />
+    </>
   );
 };

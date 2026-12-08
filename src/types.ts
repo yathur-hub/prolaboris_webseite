@@ -91,6 +91,11 @@ export interface PageData {
 
   // Optional emergency banner requirement
   hasEmergencyNotice?: boolean;
+
+  /** Inhalt von der bisherigen Website (prolaboris.ch) übernommen */
+  isLegacy?: boolean;
+  /** Nicht indexieren, nicht in Suche/Sitemap/Navigation (z. B. Inhalte in fachlicher Prüfung) */
+  noindex?: boolean;
 }
 
 export interface NavItem {

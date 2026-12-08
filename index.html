@@ -4,13 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pro Laboris | Hilfe bei Krisen am Arbeitsplatz</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <meta name="description" content="Kostenlose, unabhängige Erstberatung bei Mobbing, Konflikten, Diskriminierung oder psychischem Druck am Arbeitsplatz. Schweiz und Liechtenstein." />
+    <!-- Standard: nicht indexieren. Auf www.prolaboris.ch setzt die App pro Seite "index, follow". -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#103F5B" />
+    <meta property="og:site_name" content="Pro Laboris" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:image" content="https://www.prolaboris.ch/img/illustrations/hero.webp" />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "Pro Laboris",
+        "legalName": "Verein Pro Laboris",
+        "url": "https://www.prolaboris.ch/",
+        "logo": "https://www.prolaboris.ch/logo.avif",
+        "email": "info@prolaboris.ch",
+        "telephone": "+41 79 732 18 79",
+        "description": "Kostenlose, unabhängige und interdisziplinäre Anlaufstelle für Arbeitnehmende in der Schweiz und in Liechtenstein bei beruflichen Krisen.",
+        "address": { "@type": "PostalAddress", "postalCode": "7270", "addressLocality": "Davos Platz", "addressCountry": "CH" },
+        "areaServed": ["CH", "LI"]
+      }
+    </script>
   </head>
-  <body class="bg-[#F6F8FA] text-[#303030] font-sans antialiased">
+  <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: Arial, sans-serif; padding: 2rem; max-width: 40rem">
+        Pro Laboris – kostenlose, unabhängige Anlaufstelle bei Krisen am Arbeitsplatz. Bitte aktivieren Sie JavaScript oder
+        schreiben Sie uns an <a href="mailto:info@prolaboris.ch">info@prolaboris.ch</a>. Bei akuter Gefahr: 143 (Die Dargebotene Hand),
+        144 (Sanität), 117 (Polizei).
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

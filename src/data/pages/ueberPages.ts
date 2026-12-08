@@ -19,7 +19,7 @@ export const ueberPages: PageData[] = [
         title: 'Unsere Orientierung & Grundsätze',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_mission_und_vision_illustration.png',
+          url: '/img/illustrations/50_ueber_mission_und_vision_illustration.webp',
           alt: 'Illustration: Ein Leuchtturm strahlt einen ruhigen, klaren Lichtkegel durch sanften Nebel.'
         },
         content: [
@@ -90,7 +90,7 @@ export const ueberPages: PageData[] = [
         title: 'Warum es Pro Laboris gibt',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_mission_und_vision_illustration.png',
+          url: '/img/illustrations/50_ueber_mission_und_vision_illustration.webp',
           alt: 'Illustration: Ein Leuchtturm strahlt einen ruhigen, klaren Lichtkegel durch sanften Nebel.'
         },
         content: [
@@ -202,7 +202,7 @@ export const ueberPages: PageData[] = [
         title: 'Interdisziplinärer Ansatz',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_mission_und_vision_illustration.png',
+          url: '/img/illustrations/50_ueber_mission_und_vision_illustration.webp',
           alt: 'Illustration: Ein Kompass mit vier Himmelsrichtungen liegt flach auf einer aufgerollten Karte.'
         },
         content: [
@@ -302,7 +302,7 @@ export const ueberPages: PageData[] = [
         title: 'Unser Team',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/52_ueber_team_und_fachnetzwerk_illustration.png',
+          url: '/img/illustrations/52_ueber_team_und_fachnetzwerk_illustration.webp',
           alt: 'Illustration: Diverse Personen stehen im Kreis und halten zusammen ein verbindendes Netzwerk-Seil.'
         },
         content: [
@@ -377,7 +377,8 @@ export const ueberPages: PageData[] = [
       { title: 'Arbeitsweise & Grundsätze', url: '/ueber-uns/arbeitsweise-und-grundsaetze/' },
       { title: 'Qualitätssicherung & Governance', url: '/ueber-uns/qualitaetssicherung-und-governance/' },
       { title: 'So funktioniert die Unterstützung', url: '/hilfe/so-funktioniert-die-unterstuetzung/' },
-      { title: 'Wirkung & Roadmap', url: '/ueber-uns/wirkung-und-roadmap/' }
+      { title: 'Wirkung & Roadmap', url: '/ueber-uns/wirkung-und-roadmap/' },
+      { title: 'Erfahrungsbericht: Zuhören, helfen und einen Unterschied machen', url: '/wissen/impulse/zuhoeren-helfen-und-einen-unterschied-machen/' }
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
@@ -411,7 +412,7 @@ export const ueberPages: PageData[] = [
         title: 'Wie wir die Qualität unseres Fachnetzwerks sichern',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/52_ueber_team_und_fachnetzwerk_illustration.png',
+          url: '/img/illustrations/52_ueber_team_und_fachnetzwerk_illustration.webp',
           alt: 'Illustration Qualitätssicherung und Governance'
         },
         content: [
@@ -504,7 +505,7 @@ export const ueberPages: PageData[] = [
         title: 'Schweigepflicht unserer Beraterinnen und Berater',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/07_betroffene_vertraulichkeit_und_datenschutz_illustration.png',
+          url: '/img/illustrations/07_betroffene_vertraulichkeit_und_datenschutz_illustration.webp',
           alt: 'Illustration: Eine Person sitzt ruhig und geschützt in einem privaten, vertraulichen Rahmen.'
         },
         content: [
@@ -567,7 +568,8 @@ export const ueberPages: PageData[] = [
       { title: 'Vertraulichkeit & Datenschutz', url: '/hilfe/vertraulichkeit-und-datenschutz/' },
       { title: 'Qualitätssicherung & Governance', url: '/ueber-uns/qualitaetssicherung-und-governance/' },
       { title: 'Arbeitsweise & Grundsätze', url: '/ueber-uns/arbeitsweise-und-grundsaetze/' },
-      { title: 'Kontakt aufnehmen', url: '/kontakt/' }
+      { title: 'Kontakt aufnehmen', url: '/kontakt/' },
+      { title: 'Ausführliche Datenschutzerklärung & Impressum', url: '/rechtliches/' }
     ],
     breadcrumbs: [
       { title: 'Startseite', url: '/' },
@@ -601,7 +603,7 @@ export const ueberPages: PageData[] = [
         title: 'Was wir heute tun',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/50_ueber_mission_und_vision_illustration.png',
+          url: '/img/illustrations/50_ueber_mission_und_vision_illustration.webp',
           alt: 'Illustration Wirkung und Roadmap'
         },
         content: [
@@ -693,7 +695,7 @@ export const ueberPages: PageData[] = [
         title: 'Pro Laboris in Kürze',
         sectionType: 'brand',
         image: {
-          url: 'https://raw.githubusercontent.com/yathur-hub/prolaboris_assets/main/Illustrationen/56_ueber_medien_illustration.png',
+          url: '/img/illustrations/56_ueber_medien_illustration.webp',
           alt: 'Illustration: Aufgeschlagene Zeitungen und digitale Nachrichtensymbole sind klar strukturiert zusammengestellt.'
         },
         content: [

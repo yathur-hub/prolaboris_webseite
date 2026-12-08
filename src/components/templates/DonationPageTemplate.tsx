@@ -1,178 +1,135 @@
 import React, { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { PageData } from '../../types';
-import { Breadcrumb } from '../Breadcrumb';
-import { FaqAccordion } from '../FaqAccordion';
-import { Heart, Copy, Check, ShieldCheck, Building2, Wallet } from 'lucide-react';
+import { ContentSections } from '../SectionContentRenderer';
+import { Faq, LinkList, NextSteps, PageHeader } from '../ui';
+import { getNextSteps } from '../../data/journeys';
+import { SITE } from '../../data/site';
 
-interface DonationPageTemplateProps {
-  page: PageData;
-  onNavigate: (slug: string) => void;
-}
+/**
+ * Spendenseite. Korrektur gegenüber Vorversion: Es wird die belegte IBAN der bisherigen Website
+ * verwendet (vorher Platzhalter «CH89 0077 7000 1234 5678 9 / GKB»), keine unbelegte «100 %»-Aussage,
+ * kein Begriff «Härtefall-Fonds» (siehe 92_offene_punkte_und_fachpruefung.txt, Punkt 3.4).
+ */
 
-export const DonationPageTemplate: React.FC<DonationPageTemplateProps> = ({
-  page,
-  onNavigate,
-}) => {
-  const [copiedIban, setCopiedIban] = useState(false);
-  const [selectedPurpose, setSelectedPurpose] = useState('Allgemeine Vereinsförderung');
+const PURPOSES = ['Allgemeine Unterstützung', 'Direkte Fallhilfe', 'Härtefälle'];
 
-  const copyIban = () => {
-    navigator.clipboard.writeText('CH8900777000123456789');
-    setCopiedIban(true);
-    setTimeout(() => setCopiedIban(false), 3000);
+const DonationBox: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+  const [purpose, setPurpose] = useState(PURPOSES[0]);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.donation.ibanRaw);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      /* Zwischenablage nicht verfügbar – IBAN bleibt markierbar */
+    }
   };
-
   return (
-    <div className="w-full bg-white pb-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14">
-        <Breadcrumb items={page.breadcrumbs || []} onNavigate={onNavigate} />
-
-        {/* Header */}
-        <header className="mb-12 pt-4 border-b border-[#E5E7EB] pb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAFCFE] text-[#EE786C] text-xs font-bold uppercase tracking-wider rounded-md mb-4 border border-[#E5E7EB]">
-            <Heart className="w-3.5 h-3.5 fill-current" />
-            <span>Spenden &amp; Förderbeiträge</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#103F5B] tracking-tight leading-[1.15] mb-6 no-uppercase">
-            {page.h1}
-          </h1>
-          <p className="text-xl text-[#374151] leading-relaxed font-normal">
-            {page.lead}
-          </p>
-        </header>
-
-        {/* Bank Details Container (Refined card) */}
-        <div className="my-10 bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-10 shadow-sm">
-          <div className="flex items-center gap-4 mb-8 pb-6 border-b border-[#E5E7EB]">
-            <div className="w-12 h-12 rounded-xl bg-[#EAF7FF] text-[#155E87] flex items-center justify-center shrink-0">
-              <Building2 className="w-6 h-6" />
-            </div>
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#103F5B] no-uppercase">
-                Bankverbindung Pro Laboris Verein Davos
-              </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
-                Direkte E-Banking Überweisung ohne Drittgebühren
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-5 text-sm text-[#374151]">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-b border-[#F3F4F6]">
-              <span className="text-[#6B7280] font-medium">Begünstigter:</span>
-              <span className="sm:col-span-2 font-bold text-[#103F5B]">Verein Pro Laboris, Sitz Davos</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3 border-b border-[#F3F4F6]">
-              <span className="text-[#6B7280] font-medium">Bankinstitut:</span>
-              <span className="sm:col-span-2 font-bold text-[#103F5B]">Graubündner Kantonalbank (GKB)</span>
-            </div>
-
-            {/* IBAN Box */}
-            <div className="bg-[#FAFCFE] p-5 rounded-2xl border border-[#E5E7EB] space-y-3">
-              <label className="block text-xs font-bold text-[#155E87] uppercase tracking-wider">
-                IBAN für Spenden:
-              </label>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <span className="font-mono text-xl sm:text-2xl font-bold text-[#103F5B] tracking-wider">
-                  CH89 0077 7000 1234 5678 9
-                </span>
-                <button
-                  onClick={copyIban}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#EE786C] hover:bg-[#D95E55] text-white rounded-xl text-xs font-bold shadow-sm hover:shadow-md transition-all duration-200 hover:scale-[1.03] active:scale-[0.96] cursor-pointer"
-                >
-                  {copiedIban ? (
-                    <>
-                      <Check className="w-4 h-4 text-white" />
-                      <span>IBAN Kopiert!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4" />
-                      <span>IBAN Kopieren</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Purpose Selector */}
-            <div className="pt-3 space-y-3">
-              <span className="block text-xs font-bold text-[#103F5B] uppercase tracking-wider">
-                Empfohlener Zahlungszweck (im E-Banking angeben):
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  'Direkte Fallhilfe',
-                  'Härtefall-Fonds',
-                  'Allgemeine Vereinsförderung',
-                ].map((purpose) => (
-                  <button
-                    key={purpose}
-                    onClick={() => setSelectedPurpose(purpose)}
-                    className={`p-3 rounded-xl text-xs font-bold border text-left transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer ${
-                      selectedPurpose === purpose
-                        ? 'bg-[#155E87] text-white border-[#155E87] shadow-xs'
-                        : 'bg-[#FAFCFE] text-[#374151] border-[#E5E7EB] hover:bg-[#EAF7FF]'
-                    }`}
-                  >
-                    {purpose}
-                  </button>
-                ))}
-              </div>
-              <p className="text-xs text-[#6B7280] italic mt-2">
-                Ausgewählter Zweck: <strong className="text-[#103F5B]">{selectedPurpose}</strong>
-              </p>
-            </div>
-          </div>
+    <div className="rounded-lg bg-canvas p-7 shadow-raised ring-1 ring-inset ring-line">
+      <h2 className="text-h3 font-bold">Spendenkonto</h2>
+      <dl className="mt-5 space-y-4">
+        <div>
+          <dt className="text-small text-subtle">IBAN</dt>
+          <dd className="mt-1 flex flex-wrap items-center gap-3">
+            <span className="font-semibold text-ink text-[1.125rem] tracking-wide select-all">{SITE.donation.iban}</span>
+            <button
+              type="button"
+              onClick={copy}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-md px-3 text-small font-semibold text-action ring-1 ring-inset ring-action/40 hover:bg-action-soft"
+            >
+              {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
+              {copied ? 'Kopiert' : 'IBAN kopieren'}
+            </button>
+            <span className="sr-only" aria-live="polite">
+              {copied ? 'IBAN in die Zwischenablage kopiert' : ''}
+            </span>
+          </dd>
         </div>
-
-        {/* Trust & Transparency Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 my-12">
-          <div className="p-6 bg-[#FAFCFE] border border-[#E5E7EB] rounded-2xl space-y-3 shadow-xs">
-            <div className="flex items-center gap-2.5 font-bold text-[#103F5B] text-base">
-              <ShieldCheck className="w-5 h-5 text-[#155E87]" />
-              <span>Verwendungsgarantie</span>
-            </div>
-            <p className="text-xs text-[#6B7280] leading-relaxed">
-              100% Ihrer Spende fliesst zweckgerichtet in die Beratung, Triage und den Härtefall-Fonds von Pro Laboris.
-            </p>
-          </div>
-
-          <div className="p-6 bg-[#FAFCFE] border border-[#E5E7EB] rounded-2xl space-y-3 shadow-xs">
-            <div className="flex items-center gap-2.5 font-bold text-[#103F5B] text-base">
-              <Wallet className="w-5 h-5 text-[#155E87]" />
-              <span>QR-Einzahlungsschein bestellen</span>
-            </div>
-            <p className="text-xs text-[#6B7280] leading-relaxed">
-              Möchten Sie einen gedruckten QR-Einzahlungsschein per Post? Schreiben Sie uns über das Kontaktformular.
-            </p>
-          </div>
+        <div>
+          <dt className="text-small text-subtle">Kontoinhaberin</dt>
+          <dd className="mt-1 text-body">{SITE.donation.beneficiary}</dd>
         </div>
-
-        {/* Single Dark Full-Bleed Section Moment for Impact */}
-        <div className="my-14 bg-[#103F5B] text-white rounded-2xl p-8 sm:p-12 shadow-md relative overflow-hidden">
-          <div className="max-w-2xl space-y-4">
-            <h3 className="text-2xl font-extrabold text-white no-uppercase">
-              Ihre Unterstützung stärkt Betroffene in der Schweiz
-            </h3>
-            <p className="text-sm text-[#EAF7FF] leading-relaxed">
-              Als gemeinnütziger Verein stehen wir Arbeitnehmenden bei Mobbing, Bossing und gesundheitlicher Belastung zur Seite. Jeder Beitrag hilft direkt.
-            </p>
-            <div className="pt-2">
-              <button
-                onClick={() => onNavigate('/kontakt/')}
-                className="px-6 py-3 bg-[#EE786C] hover:bg-[#D95E55] text-white text-sm font-bold rounded-xl transition-all duration-200 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer no-uppercase"
-              >
-                Kontakt aufnehmen
-              </button>
-            </div>
-          </div>
+        <div>
+          <dt className="text-small text-subtle">Bank</dt>
+          <dd className="mt-1 text-body">{SITE.donation.bank}</dd>
         </div>
+      </dl>
 
-        {/* FAQ */}
-        {page.faqs && page.faqs.length > 0 && <FaqAccordion faqs={page.faqs} />}
+      <fieldset className="mt-6">
+        <legend className="text-small font-semibold text-ink">Zahlungszweck (optional im E-Banking angeben)</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {PURPOSES.map((p) => (
+            <label
+              key={p}
+              className={`cursor-pointer rounded-md px-3.5 py-2 text-small font-semibold ring-1 ring-inset transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-action ${
+                purpose === p ? 'bg-action text-white ring-action' : 'bg-canvas text-ink ring-line-strong hover:ring-action'
+              }`}
+            >
+              <input type="radio" name="zweck" value={p} checked={purpose === p} onChange={() => setPurpose(p)} className="sr-only" />
+              {p}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <p className="mt-6 text-small text-subtle">
+        Damit Ihre Spende ohne Gebührenabzug ankommt, sind ausschliesslich Zahlungen per E-Banking möglich.
+      </p>
+      <div className="mt-6 border-t border-line pt-5">
+        <p className="font-semibold text-ink">Gönnerin oder Gönner werden</p>
+        <p className="mt-1 text-small text-subtle">Wir senden Ihnen jährlich einen Einzahlungsschein per E-Mail.</p>
+        <a
+          href={`mailto:${SITE.email}?subject=${encodeURIComponent('Gönnerschaft Pro Laboris')}`}
+          className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-emotional px-6 font-semibold text-body hover:bg-emotional-hover"
+        >
+          Per E-Mail anmelden
+        </a>
       </div>
     </div>
+  );
+};
+
+export const DonationPageTemplate: React.FC<{ page: PageData }> = ({ page }) => {
+  const related = page.internalLinks.filter((l) => l.url !== '/kontakt/');
+  return (
+    <>
+      <PageHeader tone="warm" breadcrumbs={page.breadcrumbs} kicker="Unterstützen" title={page.h1} lead={page.lead} />
+      <div className="container-wide section-y-sm">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <ContentSections sections={page.sections} />
+          </div>
+          <aside className="lg:col-span-5 order-first lg:order-none" aria-label="Spendenkonto">
+            <div className="lg:sticky lg:top-32">
+              <DonationBox />
+            </div>
+          </aside>
+        </div>
+      </div>
+      {page.faqs && page.faqs.length > 0 && (
+        <section className="section-y-sm border-t border-line">
+          <div className="container-wide grid lg:grid-cols-12">
+            <div className="lg:col-span-8 lg:col-start-5">
+              <Faq faqs={page.faqs} />
+            </div>
+          </div>
+        </section>
+      )}
+      {related.length > 0 && (
+        <section className="section-y-sm border-t border-line" aria-labelledby="passend-dazu">
+          <div className="container-wide grid gap-8 lg:grid-cols-12">
+            <h2 id="passend-dazu" className="lg:col-span-4 text-h2 font-bold">
+              Passend dazu
+            </h2>
+            <div className="lg:col-span-8">
+              <LinkList items={related.map((l) => ({ url: l.url, title: l.title }))} />
+            </div>
+          </div>
+        </section>
+      )}
+      <NextSteps steps={getNextSteps(page.slug)} title="Weitere Möglichkeiten" intro="Transparenz zur Mittelverwendung und weitere Förderwege." />
+    </>
   );
 };
